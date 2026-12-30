@@ -19,4 +19,4 @@ Work on the wireless endpoint showed that it belonged to the controller used in 
 
 ## Consequences
 
-Earlier attempts on another route lose their value as component tests. Some had also used a reset assignment from a schematic revision that did not match the board, so correcting either mistake alone left the same symptom. Keep a mapping review with each layout change and confirm the running configuration. If the intended path still fails to train, return to electrical measurement on that path.
+Earlier attempts on another route lose their value as component tests. Some trials also used a reset assignment from a schematic revision that did not match the board. Restoring the correct reset pin alone left the symptom unchanged because the wrong controller was still active. Keep a mapping review with each layout change and confirm the running configuration. If the intended path still fails to train, return to electrical measurement on that path.
