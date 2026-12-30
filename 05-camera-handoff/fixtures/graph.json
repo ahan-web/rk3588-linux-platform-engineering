@@ -1,0 +1,36 @@
+{
+  "links": [
+    [
+      "sensor",
+      "isp",
+      true
+    ],
+    [
+      "isp",
+      "port-a",
+      true
+    ],
+    [
+      "isp",
+      "port-b",
+      true
+    ]
+  ],
+  "outputs": [
+    {
+      "port": "port-a",
+      "node": 41,
+      "role": "main",
+      "format": "Y8"
+    },
+    {
+      "port": "port-b",
+      "node": 47,
+      "role": "preview",
+      "format": "Y8"
+    }
+  ],
+  "profiles": {
+    "overlay": "grid-day"
+  }
+}

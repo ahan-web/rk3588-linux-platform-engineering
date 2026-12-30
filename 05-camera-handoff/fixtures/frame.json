@@ -1,0 +1,25 @@
+{
+  "id": 7,
+  "clock": "monotonic-us",
+  "timestamp": 900,
+  "width": 3,
+  "height": 2,
+  "stride": 4,
+  "format": "Y8",
+  "range": "full",
+  "release": "after-last-read",
+  "grid": [
+    [
+      0,
+      100,
+      255,
+      0
+    ],
+    [
+      255,
+      100,
+      0,
+      0
+    ]
+  ]
+}
