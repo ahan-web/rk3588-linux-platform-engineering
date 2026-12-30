@@ -72,7 +72,7 @@ A small package request brought a much wider set of potential changes into view.
 
 An extra query could disturb counters already used by the memory controller policy. The investigation led to a shared snapshot. In the lab, independent readers can agree on every sample they have in common while still leaving substantial time unobserved. The counts stay raw and describe activity across the system.
 
-[08. Testing a Modified Linux Kernel Without Replacing the Installed Image](../08-ram-boot-verification/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/08-ram-boot-verification)
+[08. Testing a Modified Linux Kernel Without Replacing the Installed Image](../08-ram-boot-verification/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/cd5b9a18f01c65c58a93f528106a69ce615da5d4/08-ram-boot-verification)
 
 A transfer stopped before the board received the trial image. The original kernel came back, just as I hoped it would after a successful experiment. Look at the observations in the middle of the trial to decide whether the modified kernel ever ran.
 

@@ -72,7 +72,7 @@
 
 조회 한 번을 추가하는 것만으로 메모리 컨트롤러 정책에서 이미 사용 중인 카운터에 영향을 줄 수 있었습니다. 조사 끝에 스냅샷을 공유하는 방식을 택했습니다. 실습에서는 서로 다른 시점에 스냅샷을 읽는 두 수집기를 모사합니다. 공통으로 확보한 표본의 값이 모두 일치해도 상당한 시간 구간이 관측에서 빠질 수 있습니다. 카운터 값은 원시값으로 유지하며 시스템 전체의 활동을 나타냅니다.
 
-[08. 설치된 이미지를 교체하지 않고 수정한 Linux 커널 시험하기](../08-ram-boot-verification/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/08-ram-boot-verification)
+[08. 설치된 이미지를 교체하지 않고 수정한 Linux 커널 시험하기](../08-ram-boot-verification/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/cd5b9a18f01c65c58a93f528106a69ce615da5d4/08-ram-boot-verification)
 
 보드가 시험 이미지를 받기도 전에 전송이 중단됐습니다. 원래 커널로 돌아왔습니다. 실험에 성공했더라도 제가 기대한 결과는 같았습니다. 수정한 커널이 한 번이라도 실행됐는지 판단하려면 시험 도중의 관찰 기록을 살펴봐야 합니다.
 
