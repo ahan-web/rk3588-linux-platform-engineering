@@ -4,7 +4,7 @@
 
 ![The firmware request precedes the root filesystem mount](cover.png)
 
-*Two wireless devices appeared during enumeration. One driver asked too soon, and the other was absent from the image.*
+*Two boards enumerated their wireless devices. On one the driver asked for firmware too soon, and on the other it was absent from the image.*
 
 The wireless device was visible on the bus. The firmware was in the root filesystem. Put those two facts next to a failed firmware request and it is easy to spend a long time looking for a spelling mistake.
 
@@ -82,7 +82,7 @@ That alternative would give the early consumer a place to look, with a maintenan
 
 For the existing arrangement, the acceptance test I want begins with a cold boot from the assembled image and no manual file placement. I would follow automatic loading through the firmware request and interface creation, then exercise actual data transfer. I would also check the separate regulatory dependency on its own terms. A host program reading a JSON list has no evidence about those outcomes.
 
-These days, when I see a device in an enumeration listing and a file in a completed image, I write down the event that is supposed to connect them. On the earlier board that event happened before the file was reachable. On the later one we first had to put the consumer back into the image. Asking who made the first request, and when, gave me a much better starting point than another search through a filesystem that had finished booting.
+These days, when I see a device in an enumeration listing and a file in a completed image, I write down the event that is supposed to connect them. On the earlier board that event happened before the file was reachable. On the later one we first had to put the consumer back into the image. Asking who made the first request, and when, gave me a much better starting point than another search through the filesystem after boot.
 
 ## Explore the example
 

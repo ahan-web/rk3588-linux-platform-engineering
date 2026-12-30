@@ -88,4 +88,4 @@ The change I have made to my own review habit is small. Before repeating a faile
 
 [Routing tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/02-pcie-routing/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/414db83f5d240acc795853f9cd857447cc71a0a1/02-pcie-routing/ADR.md)

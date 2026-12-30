@@ -64,7 +64,7 @@ There is then a gap in both sequence and time. The last interval spans ten ticks
 
 Add the accepted rows and you get twelve raw counts on A and six on B. Only fifteen ticks out of fifty are covered. The other thirty-five ticks are unknown. All of these numbers belong to the synthetic example, and the elapsed span runs only from the first supplied start to the last supplied end.
 
-The companion trace makes a different point. A stable interval with positive valid time and zero counts contributes to coverage. It gives me a real observation of zero in the model. If I replaced the missing interval in the first file with such a row, the count totals could stay unchanged while my claim about the observed time became stronger. That is why the tests check both.
+The companion trace, complete.csv, makes a different point. A stable interval with positive valid time and zero counts contributes to coverage. It gives me a real observation of zero in the model. If I replaced the missing interval in the first file with such a row, the count totals could stay unchanged while my claim about the observed time became stronger. That is why the tests check both.
 
 ## What the negative cases protect
 
