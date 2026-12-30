@@ -46,4 +46,4 @@ If a trial kernel supplies the only frame, mark the installed candidate’s capt
 
 ## Related decisions
 
-The [image comparison](../06-image-diff/ADR.md) bounds what changed in the package. The [temporary boot decision](../08-ram-boot-verification/ADR.md) separates trial execution from recovery. The [capture handoff](../05-camera-handoff/ADR.md) defines how to identify the output and interpret its buffers.
+The [image comparison](../06-image-diff/ADR.md) bounds what changed in the package. The [temporary boot decision](../08-ram-boot-verification/ADR.md) separates trial execution from recovery. The [capture handoff](../05-camera-handoff/ADR.md) explains how the exercise selects a unique output by active route, role and format.
