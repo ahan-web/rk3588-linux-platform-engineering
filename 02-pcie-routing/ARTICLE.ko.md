@@ -82,8 +82,8 @@ SDK에는 PCIe 드라이버와 컨트롤러가 PHY를 어떻게 참조하는지 
 
 ## 예제 살펴보기
 
-[소스 코드](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/src/check_route.py)
+[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/src/check_route.py)
 
-[경로 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
+[경로 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/ADR.md)

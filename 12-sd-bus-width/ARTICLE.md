@@ -80,10 +80,10 @@ The card response at the beginning of this investigation was useful once I gave 
 
 ## Explore the example
 
-[Python checker](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/src/check_sd_matrix.py)
+[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/src/check_sd_matrix.py)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/fixtures/false_pass.json)
+[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/fixtures/false_pass.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/ADR.md)

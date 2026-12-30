@@ -84,12 +84,12 @@
 
 ## 예제 살펴보기
 
-[소스 코드](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/src/check_boot_order.py)
+[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/src/check_boot_order.py)
 
-[이른 요청 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L16)
+[이른 요청 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L16)
 
-[모듈 누락 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L24)
+[모듈 누락 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L24)
 
-[패키지 복사 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L31)
+[패키지 복사 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L31)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/ADR.md)

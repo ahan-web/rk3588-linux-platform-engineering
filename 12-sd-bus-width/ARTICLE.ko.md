@@ -80,10 +80,10 @@ amber와 blue라는 가상의 카드로 별도 실습을 만들었습니다. 각
 
 ## 예제 살펴보기
 
-[Python 검사기](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/src/check_sd_matrix.py)
+[Python 검사기](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/src/check_sd_matrix.py)
 
-[가상 입력](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/fixtures/false_pass.json)
+[가상 입력](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/fixtures/false_pass.json)
 
-[회귀 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
+[회귀 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/ADR.md)

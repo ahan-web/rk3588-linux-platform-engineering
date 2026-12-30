@@ -76,10 +76,10 @@ RK3588 보드에 오프라인 설치를 마친 뒤에도 작업에 쓴 컴퓨터
 
 ## 예제 살펴보기
 
-[Python 검사기](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/src/check_host_restore.py)
+[Python 검사기](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/src/check_host_restore.py)
 
-[가상 입력](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/fixtures/residual.json)
+[가상 입력](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/fixtures/residual.json)
 
-[회귀 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/tests/test_check_host_restore.py)
+[회귀 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/tests/test_check_host_restore.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/ADR.md)

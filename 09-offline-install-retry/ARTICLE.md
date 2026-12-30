@@ -78,10 +78,10 @@ An empty action list on the second run was a satisfying result because I could e
 
 ## Explore the example
 
-[Python checker](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/src/check_install.py)
+[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/src/check_install.py)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/fixtures/duplicate.json)
+[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/fixtures/duplicate.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/tests/test_check_install.py)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/tests/test_check_install.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/ADR.md)

@@ -82,8 +82,8 @@ The most useful result for me was being able to give two different answers with 
 
 ## Explore the example
 
-[Source](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/src/classify_rx.py)
+[Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/src/classify_rx.py)
 
-[Classification tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/tests/test_classify_rx.py#L17)
+[Classification tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/tests/test_classify_rx.py#L17)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/ADR.md)

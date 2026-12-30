@@ -84,12 +84,12 @@ These days, when I see a device in an enumeration listing and a file in a comple
 
 ## Explore the example
 
-[Source](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/src/check_boot_order.py)
+[Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/src/check_boot_order.py)
 
-[Early request test](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L16)
+[Early request test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L16)
 
-[Missing module test](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L24)
+[Missing module test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L24)
 
-[Copied package test](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L31)
+[Copied package test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L31)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/ADR.md)

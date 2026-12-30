@@ -80,8 +80,8 @@ The next time a memory layout or a supplied loader changes, I would start with t
 
 ## Explore the example
 
-[Source](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/src/check_map.py)
+[Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/src/check_map.py)
 
-[Boundary tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/tests/test_check_map.py#L13)
+[Boundary tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/tests/test_check_map.py#L13)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/ADR.md)

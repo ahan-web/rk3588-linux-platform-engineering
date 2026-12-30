@@ -82,8 +82,8 @@
 
 ## 예제 살펴보기
 
-[소스 코드](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/src/classify_rx.py)
+[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/src/classify_rx.py)
 
-[분류 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/tests/test_classify_rx.py#L17)
+[분류 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/tests/test_classify_rx.py#L17)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/ADR.md)

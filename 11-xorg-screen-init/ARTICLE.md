@@ -80,10 +80,10 @@ The comparison between builds is still useful to me. It identifies the operation
 
 ## Explore the example
 
-[Python checker](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/src/check_properties.py)
+[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/src/check_properties.py)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/fixtures/mixed.json)
+[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/fixtures/mixed.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/tests/test_check_properties.py)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/tests/test_check_properties.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/ADR.md)

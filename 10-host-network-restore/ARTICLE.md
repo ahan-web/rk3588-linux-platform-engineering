@@ -76,10 +76,10 @@ The first run taught me more than the second because I had to explain a differen
 
 ## Explore the example
 
-[Python checker](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/src/check_host_restore.py)
+[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/src/check_host_restore.py)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/fixtures/residual.json)
+[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/fixtures/residual.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/tests/test_check_host_restore.py)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/tests/test_check_host_restore.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/ADR.md)

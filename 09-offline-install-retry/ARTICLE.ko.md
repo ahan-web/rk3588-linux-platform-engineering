@@ -78,10 +78,10 @@
 
 ## 예제 살펴보기
 
-[Python 검사기](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/src/check_install.py)
+[Python 검사기](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/src/check_install.py)
 
-[가상 입력](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/fixtures/duplicate.json)
+[가상 입력](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/fixtures/duplicate.json)
 
-[회귀 테스트](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/tests/test_check_install.py)
+[회귀 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/tests/test_check_install.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-bringup-lab/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/ADR.md)
