@@ -1,0 +1,88 @@
+{
+  "cards": [
+    "amber",
+    "blue"
+  ],
+  "rows": [
+    {
+      "card": "amber",
+      "width": "wide",
+      "clock": "lower",
+      "command": "ok",
+      "read": "crc",
+      "write": null,
+      "hash": null,
+      "claim": "failed"
+    },
+    {
+      "card": "amber",
+      "width": "wide",
+      "clock": "higher",
+      "command": "ok",
+      "read": "crc",
+      "write": null,
+      "hash": null,
+      "claim": "failed"
+    },
+    {
+      "card": "amber",
+      "width": "narrow",
+      "clock": "lower",
+      "command": "ok",
+      "read": "ok",
+      "write": "ok",
+      "hash": "match",
+      "claim": "passed"
+    },
+    {
+      "card": "amber",
+      "width": "narrow",
+      "clock": "higher",
+      "command": null,
+      "read": null,
+      "write": null,
+      "hash": null,
+      "claim": "untested"
+    },
+    {
+      "card": "blue",
+      "width": "wide",
+      "clock": "lower",
+      "command": "ok",
+      "read": "crc",
+      "write": null,
+      "hash": null,
+      "claim": "failed"
+    },
+    {
+      "card": "blue",
+      "width": "wide",
+      "clock": "higher",
+      "command": "ok",
+      "read": "crc",
+      "write": null,
+      "hash": null,
+      "claim": "failed"
+    },
+    {
+      "card": "blue",
+      "width": "narrow",
+      "clock": "lower",
+      "command": "ok",
+      "read": "ok",
+      "write": "ok",
+      "hash": "match",
+      "claim": "passed"
+    },
+    {
+      "card": "blue",
+      "width": "narrow",
+      "clock": "higher",
+      "command": null,
+      "read": null,
+      "write": null,
+      "hash": null,
+      "claim": "untested"
+    }
+  ]
+}
