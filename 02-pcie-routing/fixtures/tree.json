@@ -1,0 +1,18 @@
+{
+  "phys": {
+    "north": "lane-2",
+    "south": "lane-1"
+  },
+  "controllers": {
+    "port-1": {
+      "enabled": true,
+      "phy": "north",
+      "reset": "amber"
+    },
+    "port-2": {
+      "enabled": true,
+      "phy": "south",
+      "reset": "teal"
+    }
+  }
+}
