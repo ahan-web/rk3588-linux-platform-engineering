@@ -13,7 +13,7 @@ In frame.json, id identifies the frame and timestamp uses the clock named in clo
 
 ## Build and run
 
-Use Python 3 with the standard library from this directory. No build step is needed. All inputs are synthetic.
+Use Python 3.8 or later from this directory. Only the standard library is required. No build step is needed. All inputs are synthetic.
 
 ```sh
 python3 -B src/select_capture.py fixtures/graph.json fixtures/frame.json

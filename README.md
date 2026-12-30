@@ -76,4 +76,6 @@ done
 
 The decision records distinguish facilities available in the SDK or operating system from integration choices, retrospective options and new teaching models. The repository contains no board support package, device images or captured logs. The exercises do not flash storage, control hardware, install software or change network settings.
 
+Inputs follow the shapes and field types shown in the fixtures. The checkers assume well-formed records with unique JSON keys. They focus on the decisions in each lab and omit general schema validation.
+
 A passing host test checks the interpretation of the supplied inputs. Boot stability, electrical behavior and end-to-end data delivery require device tests. The DDR exercise reports raw system activity and coverage only. It cannot attribute traffic to one device or establish a calibrated bandwidth.

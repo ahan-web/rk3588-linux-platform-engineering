@@ -13,7 +13,7 @@ Count an increasing sequence once. Ignore identical rereads. Reject a changed re
 
 ## Build and run
 
-Use Python 3 with the standard library from this directory. No build step is needed. All inputs are synthetic.
+Use Python 3.8 or later from this directory. Only the standard library is required. No build step is needed. All inputs are synthetic.
 
 ```sh
 python3 -B src/check_samples.py fixtures/samples.csv
@@ -35,4 +35,4 @@ Both positive runs exit 0. Samples reports raw A=12 B=6 coverage=15/50 (30.0%) u
 
 ## Where the analogy ends
 
-The trace assumes one producer epoch and comparable ticks. Coverage applies only inside the supplied span. This exercise cannot test hardware interference, counter semantics or timing accuracy. Raw counts describe system activity. Neither these counts nor a busiest-channel ratio supplies a calibrated bandwidth or device attribution.
+The tests replay different reread schedules on the same synthetic trace. They cannot verify consistency between concurrent kernel readers. The trace assumes one producer epoch and comparable ticks. Coverage applies only inside the supplied span. This exercise cannot test hardware interference, counter semantics or timing accuracy. Raw counts describe system activity. Neither these counts nor a busiest-channel ratio supplies a calibrated bandwidth or device attribution.

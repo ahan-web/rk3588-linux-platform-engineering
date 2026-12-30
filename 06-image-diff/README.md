@@ -12,7 +12,7 @@ Each envelope contains standalone JSON text and a package with a time label and 
 
 ## Build and run
 
-Use Python 3 with the standard library from this directory. No build step is needed. All inputs are synthetic.
+Use Python 3.8 or later from this directory. Only the standard library is required. No build step is needed. All inputs are synthetic.
 
 ```sh
 python3 -B src/compare_release.py fixtures/base.json fixtures/control.json fixtures/add.json

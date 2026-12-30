@@ -2,7 +2,7 @@
 
 ## Reading order
 
-Start with the requested packages in `normal.json`. Compare each snapshot with the actions that led to the next one. The hold list covers packages whose update policy must stay intact. Check time readiness last. The exercise requires a recorded explicit save after synchronization for an overall pass.
+Start with the requested packages in `normal.json`. Compare each snapshot with the actions that led to the next one. The hold list covers packages whose update policy must stay intact. Check time readiness last. An overall pass requires both synchronization and an explicit save to be reported. The model trusts that a reported save followed synchronization. The two flags alone cannot prove the event order.
 
 Read [the decision](ADR.md), then compare [the checker](src/check_install.py) with [the tests](tests/test_check_install.py).
 
@@ -26,7 +26,7 @@ python3 -B -m unittest discover -s tests -v
 | --- | --- | --- |
 | [normal](fixtures/normal.json) | 0 | One new installation, zero on retry, synchronized save recorded. |
 | [repeat_only](fixtures/repeat_only.json) | 0 | Both action lists are empty. All packages are present. |
-| [corrupt](fixtures/corrupt.json) | 1 | Bundle verification failed before package evaluation. |
+| [corrupt](fixtures/corrupt.json) | 1 | Bundle verification failed. The record stops before any package actions. |
 | [partial](fixtures/partial.json) | 1 | The first result leaves sample-view incomplete. |
 | [duplicate](fixtures/duplicate.json) | 1 | The second run applies sample-view again. |
 | [unsynced](fixtures/unsynced.json) | 1 | Packages complete. The clock is pending and the explicit save was deferred. |
