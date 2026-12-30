@@ -1,0 +1,7 @@
+{
+  "writer_loader": "stream",
+  "boot_loader": "stored",
+  "declared": [[0,8], [12,20], [24,28], [32,36]],
+  "accessible": [[0,8], [12,20]],
+  "requests": [[35,36]]
+}

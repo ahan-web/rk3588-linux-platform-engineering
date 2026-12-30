@@ -24,6 +24,7 @@ class EvidenceTests(unittest.TestCase):
     def test_host_failures(self):
         for case, reason in (("active", "blocked: owner still active"),
                              ("residual", "failed: temporary setting"),
+                             ("policy_lost", "failed: expected dynamic policy"),
                              ("unrelated", "failed: unrelated adapter")):
             with self.subTest(case=case), self.assertRaisesRegex(
                     ValueError, "device=complete, host=" + reason):

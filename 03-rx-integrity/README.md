@@ -19,6 +19,7 @@ python3 -B src/classify_rx.py fixtures/events.csv
 python3 -B src/classify_rx.py fixtures/disagree.csv
 python3 -B src/classify_rx.py fixtures/changed.csv
 python3 -B src/classify_rx.py fixtures/incomplete.csv
+python3 -B src/classify_rx.py fixtures/unmarked.csv
 python3 -B -m unittest discover -s tests -v
 ```
 
@@ -30,6 +31,7 @@ python3 -B -m unittest discover -s tests -v
 | disagree | Reject | NIC good, recheck bad, even with a recovered retry. |
 | changed | Reject | Bytes changed after the copy and the retry failed. |
 | incomplete | Reject | Missing recheck leaves insufficient evidence. |
+| unmarked | Reject | Clean bytes cannot test a NIC verdict that was never reported. |
 
 Each check uses good or bad, each byte comparison uses same or different, and retry uses none, recovered or failed. Missing or unrecognized observation values cannot clear a row. A failed retry is an additional issue. A later clean row cannot clear an earlier issue.
 

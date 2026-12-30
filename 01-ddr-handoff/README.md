@@ -19,6 +19,7 @@ python3 -B src/check_map.py fixtures/handoff.json
 python3 -B src/check_map.py fixtures/overrun.json
 python3 -B src/check_map.py fixtures/phantom.json
 python3 -B src/check_map.py fixtures/excluded.json
+python3 -B src/check_map.py fixtures/two_phantoms.json
 python3 -B -m unittest discover -s tests -v
 ```
 
@@ -30,8 +31,9 @@ python3 -B -m unittest discover -s tests -v
 | overrun | Reject | [19, 21) crosses both upper limits. |
 | phantom | Reject | [20, 22) fits the declaration alone. |
 | excluded | Reject | All requests fit, but the usable bank [12, 20) disappeared. |
+| two_phantoms | Reject | [35, 36) fits the higher of two unusable banks. |
 
-Switching only the writer label leaves each verdict unchanged. The tests also check a gap and an empty request.
+Switching only the writer label leaves each verdict unchanged. The tests also check a gap and an empty request. One test removes the highest unusable bank from two_phantoms and places the request at the top of what remains. The failure moves to the next bank until both are gone.
 
 ## Where the analogy ends
 

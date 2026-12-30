@@ -15,6 +15,7 @@ Use Python 3.8 or later from this directory. No build or extra packages are need
 ```sh
 python3 -B src/check_host_restore.py fixtures/renewal.json
 python3 -B src/check_host_restore.py fixtures/residual.json
+python3 -B src/check_host_restore.py fixtures/policy_lost.json
 python3 -B src/check_host_restore.py fixtures/unrelated.json
 python3 -B src/check_host_restore.py fixtures/active.json
 python3 -B -m unittest discover -s tests -v
@@ -26,6 +27,7 @@ python3 -B -m unittest discover -s tests -v
 | --- | --- | --- |
 | [renewal](fixtures/renewal.json) | 0 | The radio acquires a new lease under the same policy. The cable is unchanged. |
 | [residual](fixtures/residual.json) | 1 | Device complete, host failed because a temporary setting remains. |
+| [policy_lost](fixtures/policy_lost.json) | 1 | The temporary setting is gone, but the radio no longer uses a dynamic policy. |
 | [unrelated](fixtures/unrelated.json) | 1 | A change to the cable fails the host check. |
 | [active](fixtures/active.json) | 1 | The owner is active. Recovery is blocked before history is evaluated. |
 
@@ -33,6 +35,6 @@ The test suite should exit with zero. A nonzero fixture result includes the reas
 
 ## Where the analogy ends
 
-The host OS provided adapter controls and DHCP. The board workflow integrated an existing recovery mechanism with the installer. Checks on the host included an acquired lease and preservation of wired settings. Transfer and permission failures were simulated.
+The host OS provided adapter controls and DHCP. The board workflow integrated an existing recovery mechanism with the installer. Checks on the host included an acquired lease and preservation of wired settings. Transfer and permission failures in this installer were simulated. A related deployment tool restored the host after a real connection failure.
 
 This new exercise reads a journal and snapshots. It cannot acquire a lock, restore a network or test reachability. Compare real host settings and connectivity before and after work, including recovery after abrupt exit and competing tools, before drawing operational conclusions.

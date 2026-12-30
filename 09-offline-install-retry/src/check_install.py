@@ -36,7 +36,8 @@ def check(record):
 
     summary = f"packages complete, first={counts[0]}, retry={counts[1]}"
     saved = record["explicit_save"]
-    if record["synchronized"] is not True:
+    # The system flag alone can be set while no time server is selected.
+    if record["synchronized"] is not True or record["server_selected"] is not True:
         if saved is not False:
             raise ValueError(f"{summary}, unsafe explicit save")
         raise ValueError(f"{summary}, clock pending, save deferred")

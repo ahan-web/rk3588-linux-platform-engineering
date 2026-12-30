@@ -31,6 +31,6 @@ The test suite should exit with zero. A nonzero fixture result includes the reas
 
 ## Where the analogy ends
 
-The kernel display interface, X server and display driver were existing components. Board work narrowed a startup failure to a user space property access, rebuilt the package and corrected dependency handling in image assembly. The comparison included a distribution build and display and input checks after reboot.
+The kernel display interface, X server and display driver were existing components. Board work narrowed a startup failure to a user space property access, rebuilt the package and corrected dependency handling in image assembly. The stale fixture reflects an image that was rebuilt after the fix and still contained the stock package. The comparison included a distribution build and display and input checks after reboot.
 
 This new array exercise cannot reproduce the X server and kernel interaction. Its package labels model a comparison. Real verification requires inspecting the installed package in the assembled image and booting it.

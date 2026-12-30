@@ -21,7 +21,8 @@ class EvidenceTests(unittest.TestCase):
         for case, reason in (("corrupt", "bundle verification"),
                              ("partial", "after: sample-view incomplete"),
                              ("duplicate", "retry: expected actions"),
-                             ("unsynced", "packages complete.*clock pending")):
+                             ("unsynced", "packages complete.*clock pending"),
+                             ("flag_only", "packages complete.*clock pending")):
             with self.subTest(case=case), self.assertRaisesRegex(ValueError, reason):
                 check(fixture(case))
 
@@ -35,6 +36,7 @@ class EvidenceTests(unittest.TestCase):
             ("holds_retry", [], "retry: package holds"),
             ("explicit_save", False, "explicit save missing"),
             ("synchronized", False, "unsafe explicit save"),
+            ("server_selected", False, "unsafe explicit save"),
         ):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, reason):
                 check({**fixture("normal"), field: value})

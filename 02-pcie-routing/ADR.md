@@ -10,13 +10,13 @@ Use independent evidence for wiring and software selection. Avoid treating repea
 
 ## Considered Options
 
-- Start with electrical measurements. This retrospective option could expose power, clock or reset faults early, but a quiet signal on an unintended path would be ambiguous.
+- Continue with electrical measurements. This was the plan when the wired investigation was paused. It could expose power, clock or reset faults, but a quiet signal on an unintended path would be ambiguous.
 - Trace the route before probing. Comparing the physical mux, controller documentation, PHY reference and pin control costs time and requires matching revisions. It narrows the target for measurements.
 
 ## Decision and rationale
 
-The project corrected the enabled controller after reconciling the route. Link establishment and basic wired communication followed. The wireless endpoint was enumerated separately. The table join here is a new review exercise, independent of the device tree changes.
+Work on the wireless endpoint showed that it belonged to the controller used in the wired trials. The project corrected the enabled controller after reconciling the route. Link establishment and basic wired communication followed. The wireless endpoint was enumerated separately. The table join here is a new review exercise, independent of the device tree changes.
 
 ## Consequences
 
-Earlier attempts on another route lose their value as component tests. Keep a mapping review with each layout change and confirm the running configuration. If the intended path still fails to train, return to electrical measurement on that path.
+Earlier attempts on another route lose their value as component tests. Some had also used a reset assignment from a schematic revision that did not match the board, so correcting either mistake alone left the same symptom. Keep a mapping review with each layout change and confirm the running configuration. If the intended path still fails to train, return to electrical measurement on that path.

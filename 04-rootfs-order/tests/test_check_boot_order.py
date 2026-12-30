@@ -58,3 +58,8 @@ class BootTests(unittest.TestCase):
         data = load("complete")
         data["boot"] = ["enumerate", "mount", "request", "probe", "request"]
         self.assertIn("expected enumeration, probe and request in order", check(data))
+
+    def test_another_module_does_not_satisfy_the_endpoint(self):
+        data = load("complete")
+        data["files"] = ["audio_module", "radio_firmware"]
+        self.assertEqual(check(data), ["module missing from image"])

@@ -12,11 +12,12 @@ Protect the received data, isolate the changed setting and keep the mitigation e
 
 - Keep RX offload. This avoids some CPU work but trusted a positive indication that disagreed with independent checks under the observed conditions.
 - Disable RX offload through an event command. This can test the mitigation quickly. Interface renaming interfered with applying the command reliably.
+- Look for the cause with an alternative driver. The traffic in one clean run had arrived through another interface. A correctly routed run could not settle the question either, because that driver reported no hardware verdict for this device.
 - Use a driver-matched link policy. It avoids depending on a transient interface name but requires checking the match and budgeting for software verification.
 
 ## Decision and rationale
 
-Keep the driver and disable RX checksum offload through a .link policy matched to it. The controlled comparison supported this mitigation. Separate instrumentation found a disagreement already visible in the original buffer. A new CSV classifier illustrates how to preserve those observations.
+Keep the driver and disable RX checksum offload through a .link policy matched to it. The controlled comparison supported this mitigation. Separate instrumentation found a disagreement already visible in the original buffer. It appeared again with PCIe end-to-end CRC generation and checking enabled and no CRC or link error reported, which makes corruption between those two points less likely. A new CSV classifier illustrates how to preserve those observations.
 
 ## Consequences
 

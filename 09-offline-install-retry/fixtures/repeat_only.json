@@ -29,5 +29,6 @@
     "sample-base"
   ],
   "synchronized": true,
+  "server_selected": true,
   "explicit_save": true
 }

@@ -45,3 +45,6 @@ class ReceiveTests(unittest.TestCase):
             with self.subTest(field=field):
                 row = dict(load("events"), **{field: "unknown"})
                 self.assertIn(f"insufficient evidence: {field}", classify(row))
+
+    def test_clean_bytes_without_nic_verdict_answer_nothing(self):
+        self.assertEqual(classify(load("unmarked")), ["insufficient evidence: nic"])

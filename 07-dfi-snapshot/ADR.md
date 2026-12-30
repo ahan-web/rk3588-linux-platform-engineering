@@ -10,6 +10,7 @@ Preserve collection ownership, let readers identify the same snapshot and quanti
 
 ## Considered Options
 
+- Use the standard performance counter interface. The kernel in use did not expose this block through it.
 - Polling the counters directly is simple but can divide a measurement window unexpectedly.
 - Copying at the existing read point shares one observation between readers but can leave them with stale records.
 - Adding a timer offers another cadence but introduces work and needs its own interference study.

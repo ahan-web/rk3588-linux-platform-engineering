@@ -31,5 +31,6 @@
     "sample-base"
   ],
   "synchronized": false,
+  "server_selected": false,
   "explicit_save": false
 }

@@ -20,4 +20,4 @@ The release owner chose the bounded edit. A control repack established which dif
 
 ## Consequences
 
-Reviewers can isolate an unexpected upgrade or misplaced overlay. Retaining inputs and maintaining a separate update policy take effort. Reopen the decision for security fixes, baseline replacement or dependency changes outside the allowed set and plan full qualification.
+Reviewers can isolate an unexpected upgrade or misplaced overlay. The derived image was later booted on a board, where its packages and holds were as intended. Application behavior remains unverified. Retaining inputs and maintaining a separate update policy take effort. Reopen the decision for security fixes, baseline replacement or dependency changes outside the allowed set and plan full qualification.

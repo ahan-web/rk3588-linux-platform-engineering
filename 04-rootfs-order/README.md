@@ -31,7 +31,7 @@ python3 -B -m unittest discover -s tests -v
 | missing_module | Reject | Late build, absent module and enumeration without probe or request. |
 | copied_only | Reject | A package was copied but never installed and the firmware is absent. |
 
-The tests move the mount just before the request, omit it entirely and check a later retry.
+The tests move the mount just before the request, omit it entirely and check a later retry. Another test leaves an unrelated module in the inventory. The endpoint still lacks its own.
 
 ## Where the analogy ends
 

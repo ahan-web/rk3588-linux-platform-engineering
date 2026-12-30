@@ -29,7 +29,7 @@ python3 -B -m unittest discover -s tests -v
 | wiring + same_numbers | Reject | port-2 supplies teal for wired where amber is required, and the reverse for radio |
 | shared + tree | Reject | wired and radio both claim lane-2. The radio also has a reset mismatch. |
 
-Tests cover zero or multiple active paths and an unresolved PHY reference.
+Tests cover zero or multiple active paths and an unresolved PHY reference. Every mismatch is reported in one run, because repairing the first of two independent mistakes can leave the symptom unchanged.
 
 ## Where the analogy ends
 

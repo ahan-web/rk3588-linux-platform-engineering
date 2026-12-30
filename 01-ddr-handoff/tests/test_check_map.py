@@ -44,3 +44,12 @@ class HandoffTests(unittest.TestCase):
         for requests in ([], [[2, 2]], [[4, 2]], [[-1, 1]]):
             with self.assertRaises(ValueError):
                 check(dict(load("handoff"), requests=requests))
+
+    def test_removing_one_phantom_moves_the_failure(self):
+        data = load("two_phantoms")
+        for top in (36, 28):
+            data["requests"] = [[top - 1, top]]
+            self.assertIn(f"request [{top - 1}, {top}) outside accessible map", check(data))
+            data["declared"].pop()
+        data["requests"] = [[19, 20]]
+        self.assertEqual(check(data), [])

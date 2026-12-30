@@ -1,0 +1,36 @@
+{
+  "installed": true,
+  "job": "setup",
+  "target": "radio",
+  "journal": {
+    "owner": "setup",
+    "adapter": "radio",
+    "active": false
+  },
+  "history": [
+    "lock",
+    "restore",
+    "unlock"
+  ],
+  "before": {
+    "radio": {
+      "policy": "dynamic",
+      "lease": "old"
+    },
+    "cable": {
+      "policy": "fixed",
+      "profile": "preserved"
+    }
+  },
+  "after": {
+    "radio": {
+      "policy": "fixed",
+      "lease": "old"
+    },
+    "cable": {
+      "policy": "fixed",
+      "profile": "preserved"
+    }
+  },
+  "temporary_left": false
+}

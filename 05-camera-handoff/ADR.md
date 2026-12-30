@@ -2,7 +2,7 @@
 
 ## Context
 
-The sensor could respond while the graph still lacked a link. A later boot with the camera connected before power up exposed a working main path. A different board configuration assigned a different node number. A demo needed a known path and a future selector would need to handle ambiguity.
+The sensor could respond while the graph still lacked a link. The camera had been attached after startup, and rebinding its driver restored identification without completing the graph. A later boot with the camera connected before power up exposed a working main path. A node number can depend on which video devices a configuration registers, so it cannot identify an output by itself. A demo needed a known path and a future selector would need to handle ambiguity.
 
 ## Decision Drivers
 
@@ -16,7 +16,7 @@ Keep the demo understandable, avoid arbitrary selection when nodes move and make
 
 ## Decision and rationale
 
-The integration used a manually verified node. For the synthetic exercise choose the third option and stop unless one candidate remains. Check tuning placement separately because a correct route cannot identify which copy was packaged.
+The integration used a manually verified node. For the synthetic exercise choose the third option and stop unless one candidate remains. Check tuning placement separately because a correct route cannot identify which copy was packaged. The integration kept one editable copy in the image overlay after an earlier source copy proved to have no path into the root filesystem.
 
 ## Consequences
 

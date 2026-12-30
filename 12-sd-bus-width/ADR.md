@@ -16,7 +16,7 @@ Separate detection from useful transfer. Compare width at a common clock and clo
 
 ## Decision and rationale
 
-Use the narrower configuration provisionally. Compare cards and inspect the selected voltage and timing. Require successful reads before writes and check the resulting data. Leave the higher clock at the narrower width open. The pattern weakens a voltage negotiation explanation without identifying a faulty line.
+Use the narrower configuration provisionally. Compare cards. Reading the driver suggested that width could also change the voltage negotiation, so inspect the selected voltage and timing at both widths. They matched, which left width as the known difference. Require successful reads before writes and check the resulting data. Leave the higher clock at the narrower width open. The pattern weakens a voltage negotiation explanation without identifying a faulty line.
 
 In the synthetic table a failed transfer can be reported correctly. Reject rows that contradict their observations or imply work after a stop.
 
