@@ -22,7 +22,7 @@ RK3588에서 관심을 둔 부분은 카메라 작업과 객체 검출이 겹치
 
 ## 읽는 쪽도 측정에 영향을 줍니다
 
-기존 부하 조회 경로를 따라가 보니 카운터를 다시 시작할 수 있었습니다. 관측에는 끝뿐 아니라 시작도 있기 때문에 중요한 대목입니다. 그 사이에 다른 쪽에서 카운터를 다시 시작하면 다음 값은 제가 측정한다고 생각한 구간과 다른 구간을 나타낼 수 있습니다.
+기존 부하 조회 경로를 따라가 보니 값을 읽는 과정에서 카운터가 다시 시작될 수 있었습니다. 관측에는 끝뿐 아니라 시작도 있기 때문에 중요한 대목입니다. 그 사이에 다른 쪽에서 카운터를 다시 시작하면 다음 값은 제가 측정한다고 생각한 구간과 다른 구간을 나타낼 수 있습니다. 우리가 쓰던 기록 스크립트도 그렇게 값을 읽는 쪽이었습니다. 부하 값을 주기적으로 조회하고 있었으므로, 아래에서 설명할 공유 스냅샷이 있으면 그 값을 읽도록 커널과 함께 고쳤습니다.
 
 저는 이 문제를 이렇게 생각해 봅니다. 일정한 주기가 끝날 때마다 카운터 값을 수집하는 주체가 있다고 합시다. 중간에 호기심 많은 관찰자가 값을 한 번 읽고 그 과정에서 집계도 다시 시작합니다. 원래 수집 주체가 평소 시각에 돌아오면 관찰자가 개입한 이후의 작업만 보일 수 있습니다.
 
@@ -86,4 +86,4 @@ RK3588에서 관심을 둔 부분은 카메라 작업과 객체 검출이 겹치
 
 ## 예제 살펴보기
 
-[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/src/check_samples.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/tests/test_samples.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/ADR.md) | [가상 추적 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/samples.csv) | [재조회 결과 불일치](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/conflict.csv)
+[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/src/check_samples.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/tests/test_samples.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/07-dfi-snapshot/ADR.md) | [가상 추적 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/samples.csv) | [재조회 결과 불일치](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/conflict.csv)

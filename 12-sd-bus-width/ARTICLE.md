@@ -10,7 +10,7 @@ The SD card was there. I could get a response to a command on the RK3588 board, 
 
 I tried another card. The same separation between a command response and a failed read appeared again. At that point I had a useful place to start a comparison. I could ask which changes affected the first transfer while keeping the initial communication with the card visible in the results.
 
-Eventually I had a configuration in which I could write a file and verify its contents. I also had an empty space in my table of test conditions. A summary of the working configuration could easily have left that gap out. I left the space open because it represented a question I still wanted to ask about the bus.
+Eventually I had a configuration in which I could write a file and verify its contents. I also had an empty space in my table of test conditions. A summary of the working configuration could easily have left that gap out. It was found only when the table was reviewed again, and it limits what I can conclude about the clock.
 
 ## Where I stopped each attempt
 
@@ -28,7 +28,7 @@ The platform already had an SD host driver. The settings we changed were in the 
 
 I also checked what the host had actually selected for voltage and timing. A requested setting is useful when preparing a run. Later, when I am trying to explain a difference between runs, I want observations from the host as well. Otherwise I can end up comparing two descriptions of what I intended to test.
 
-One early possibility was that the voltage negotiation was involved. The selected settings and the pattern I saw across the transfers made that explanation less persuasive. I would keep it as a hypothesis with weaker support. Reading the selected mode from the host gives me a different kind of information from observing what happens electrically during the transfer.
+Checking the selected voltage answered a specific doubt. The driver source suggested that a wider bus could also let the host try a lower signal voltage. If that happened, width and voltage would change together and the comparison could blame the wrong one. The selected voltage and timing turned out to be the same at both widths, and the wider bus still failed. A difference in the selected signal voltage became a less likely explanation. The selected mode tells me how the host was configured. It does not show how the signals behaved on each data line during the transfer.
 
 I arranged the comparisons around the card in use. For each card I wanted to see the effect of changing the clock while holding width fixed. I also wanted to compare widths at a common clock. Putting these questions into separate rows helped me avoid comparing a successful condition with a failed one that differed in every setting I had available.
 
@@ -86,4 +86,4 @@ The card response at the beginning of this investigation was useful once I gave 
 
 [Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/12-sd-bus-width/ADR.md)

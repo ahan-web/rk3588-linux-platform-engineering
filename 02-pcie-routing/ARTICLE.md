@@ -30,6 +30,8 @@ The board drawing answers a different question. It tells me which connection the
 
 I want the revision of the drawing and the assembly under test to agree before spending much time on this comparison. Otherwise a detailed trace can give me a beautifully documented result for a board I do not have. This is a cost of doing the route review that is easy to overlook when estimating bring-up work.
 
+The missing comparison came from the wireless device. The wired investigation was on hold, waiting for electrical measurements. Tracing the wireless endpoint led to the very controller we had been using to test the wired one.
+
 For this investigation the useful comparison brought the multiplexed path in the drawing together with the controller table and the PHY references in the device tree. Pin control provided another check against the expected reset group. Reconciling those views led the project to change which controller was active.
 
 That was board integration work. The existing driver could only operate on the resources selected for it. I would have had very little basis for changing the driver's link handling while the identity of the link was still in doubt.
@@ -38,9 +40,9 @@ That was board integration work. The existing driver could only operate on the r
 
 The earlier attempts had exercised another route. That sounds obvious once the connections are drawn together, but it changes the meaning of a whole page of troubleshooting notes.
 
-Suppose I vary the delay around reset while watching a controller that cannot reach the intended endpoint. I may get a consistent failure across every delay. It would be tempting to conclude that reset timing had been ruled out. The conclusion would depend on an experiment actually observing the endpoint whose reset I changed.
+Reset was only one of the things we varied. We also changed the clock request, the link speed and the way the board was started. A component was reworked and a second board was tried. The link stopped in the same state every time. Along the way we trusted a schematic revision that did not match the board and replaced a correct reset pin with a wrong one. Putting the right pin back changed nothing we could see, because the controller was still the wrong one. The unchanged symptom gave no sign that one of the two mistakes had been corrected.
 
-The same issue applies to a suspected component. Repeating the attempt can make a pattern look convincing while adding very little evidence about that part. I would keep the observations with the configuration that produced them and remove them from any count of failures attributed to the intended device.
+Repetition made this harder to see. The same result on a second board looked convincing while adding very little evidence about the wired endpoint we meant to test. I would keep the observations with the configuration that produced them and remove them from any count of failures attributed to the intended device.
 
 There is a practical benefit to doing this explicitly. Someone returning to the investigation later can see why a previously exhausted line of inquiry has become worth pursuing again. A timing question may still be open on the corrected path even though the old notes contain many attempts at answering it.
 
@@ -86,4 +88,4 @@ The change I have made to my own review habit is small. Before repeating a faile
 
 [Routing tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/02-pcie-routing/ADR.md)

@@ -24,9 +24,9 @@ I find that distinction important when discussing a crash across a driver bounda
 
 ## Giving the original build a fair comparison
 
-Replacing a package can easily turn into an experiment with several moving parts. If I leave a temporary setting in place while I swap builds, a successful startup would be difficult to attribute. Even a failure might have changed character between attempts. I wanted to be able to compare the location and the operation involved in the exit.
+The first comparison was not a fair one. While looking for a way around the crash we had turned acceleration off, and that setting was still in place when the vendor build was compared with the distribution build. Only afterward did we notice that acceleration had been disabled in both tests. We restored the original setting and ran the vendor build again. It stopped at the same place, so on this board the setting had neither caused the crash nor avoided it.
 
-The distribution build was useful because it gave me another route to the same failure on the same hardware. A theory that depended on a change unique to the vendor build now had to explain why the other build reached that access too. Restoring the original acceleration setting helped separate the temporary diagnostic change from the behavior I was trying to fix.
+The distribution build was useful because it gave me another route to the same failure on the same hardware. A theory that depended on a change unique to the vendor build now had to explain why the other build reached that access too.
 
 That comparison still has limits. Two builds can share a great deal of code and both were using the same board. A common failure does not establish that every distribution package will behave this way or that every display configuration will supply the same properties. I had a repeatable case for the combination in front of me.
 
@@ -54,9 +54,9 @@ My test setup had one advantage. I was there to install the rebuilt package. The
 
 A successful package build leaves a convincing artifact behind. I can inspect it and know which source change went into it. What I really want to know before handing over an image is which package the image contains after the rest of the assembly work has finished.
 
-In this case I also had to correct how the package was installed with its required libraries. That work belonged to dependency handling during image assembly. A local installation on a machine where I had already prepared the dependencies could conceal a problem that would matter when starting with a fresh filesystem.
+This is where the fix nearly disappeared. The guard was committed and the image was rebuilt, but the finished filesystem contained the distribution's unguarded package. Ours depended on a library that a later build stage supplied, so its installation failed and the stock version ended up in its place. The board used for testing gave no hint of this, because the rebuilt package had been installed there by hand. The package and its library then went into the same installation step.
 
-I compared the build record with the installed package in the finished image and checked the display again on the hardware. I wanted both observations because they catch different mistakes. If a screen happens to start, I still want to know whether the intended build was exercised. If the package matches, I still need to see the server handle the board's actual output properties.
+I opened the next image to compare its installed package with the build record and checked the display again on the hardware. I wanted both observations because they catch different mistakes. If a screen happens to start, I still want to know whether the intended build was exercised. If the package matches, I still need to see the server handle the board's actual output properties.
 
 Consider how I would investigate a later report that the problem had returned. With the installed package identified, I can first establish whether the guard was present in that image. If it was missing, the assembly path deserves attention before another source change. If it was present, I would want a fresh look at the failing operation and its input.
 
@@ -66,7 +66,7 @@ I put together a small Python example using invented property names. It reads an
 
 The later entry is doing most of the work in this test. If I replace the instruction to continue with an early return, I still get the first pair and avoid an exception. The comparison with the expected output fails because the second pair is missing. I can demonstrate that failure without asking anyone to reproduce an X server crash.
 
-There is a separate fixture where the output comparison succeeds and the package comparison fails. It uses simple labels for the expected and installed builds. That case models the question I had during assembly, when I needed to distinguish a working change on a prepared system from the software someone would receive in the image.
+There is a separate fixture where the output comparison succeeds and the package comparison fails. It uses simple labels for the expected and installed builds. That case models the rebuilt image described above. The change worked on a prepared board and was missing from the software someone would have received.
 
 I kept the property model intentionally small. It has no knowledge of the lifetime of storage in a native process and no way to reproduce the exchange between a kernel and an X server. A passing result tells me the example enforces a particular rule about skipping entries. The board checks carry the evidence about the real startup path.
 
@@ -86,4 +86,4 @@ The comparison between builds is still useful to me. It identifies the operation
 
 [Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/tests/test_check_properties.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/ADR.md)
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/11-xorg-screen-init/ADR.md)

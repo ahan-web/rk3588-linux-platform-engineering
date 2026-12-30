@@ -26,11 +26,13 @@ I had thought of that work mainly in terms of contents. Which packages does the 
 
 ## A file that exists later
 
-On the earlier board, a firmware request had failed. The request itself was useful evidence. Some driver code had progressed far enough to ask for a file, which gave us a specific event to place relative to the root mount.
+On the earlier board, a firmware request had failed before the user space was replaced. The request itself was useful evidence. Some driver code had progressed far enough to ask for a file, which gave us a specific event to place relative to the root mount.
 
-The driver was built into the kernel. It could run while the filesystem that held the firmware was still unavailable. Once the root filesystem had been mounted, a perfectly ordinary inspection would find the file. Repeating that inspection would keep producing the same reassuring answer.
+The driver was built into the kernel. That had been deliberate, so that nobody would have to manage its place in the module loading sequence. The choice introduced a different ordering problem during early boot. The driver could run while the filesystem that held the firmware was still unavailable. Once the root filesystem had been mounted, a perfectly ordinary inspection would find the file. Repeating that inspection would keep producing the same reassuring answer.
 
 I find it helpful to take the perspective of the consumer at that instant. What storage can it read now? Has anything made the required file available there? If the answer depends on a mount that comes later, a complete inventory of the final root can coexist quite comfortably with a failed request.
+
+We compared three options. Embedding the firmware in the kernel image would have kept the driver built in, at the cost of rebuilding the kernel for every firmware update. An early filesystem would have changed the boot flow of this system. As a module, the driver could be loaded after the root filesystem that already held the file had been mounted. That required the smallest change to the boot itself. The build needed more work. The root filesystem builder used its own kernel source, so modules for the kernel we kept had to reach the image through a path the project had not used before.
 
 Changing the driver to a module moved loading to a point where the file was available in this boot arrangement. Automatic loading and creation of the interface were observed afterward. That was a useful result for the device startup problem. A separate request involving regulatory data still needed attention, and I would keep it visible on a review of the wireless functionality.
 
@@ -46,7 +48,7 @@ The project supplied the missing module manually, and firmware loading was obser
 
 It also changes the machine under test. Once the file has been supplied by hand, a successful observation on that machine tells me less about what will happen to another unit starting from the original image. I would preserve the distinction between the image as built and the state after the manual repair even if both eventually show the same interface.
 
-The remaining work belongs in the build process. The project had separate build logic to create modules before root filesystem assembly and fail on warnings about missing modules. I would check which image actually used that logic before relying on it. The successful manual intervention alone says nothing about which later builds inherited the change.
+The build had already reported the problem. The step that creates the modules had not run, and assembly printed a warning and went on to produce an image. An earlier inspection of that image had overlooked the missing module because it checked only for another driver's modules. The project then changed the build to create modules before assembling the root filesystem and to stop on that warning. A later build completed without the warning. The manual repair alone could not have told us that.
 
 ## Putting the two clocks on paper
 
@@ -60,7 +62,7 @@ Start with the early request fixture. The built-in driver has no module dependen
 
 The checker also looks at the first request when a later one succeeds in getting past the mount. I want to retain evidence of the original ordering problem. Whether a particular driver can retry successfully is an interesting question, but the event list was never intended to model its recovery implementation.
 
-Now open the missing module fixture. The synthetic build puts module creation after the step that collects modules. The inventory lacks the module, and startup ends at enumeration and mount. The checker reports the late build and the absent file separately. I can repair the order in the list and still have a failing example until the inventory agrees.
+Now open the missing module fixture. The synthetic build puts module creation after the step that collects modules. The inventory lacks the module, and startup ends at enumeration and mount. The checker reports the late build and the absent file separately. I can repair the order in the list and still have a failing example until the inventory agrees. Putting some other module on the list does not help. The check asks for the one this endpoint needs.
 
 I deliberately chose that order to illustrate one way a module can be lost. It would be too strong to infer that exact sequence on a real board from the absence of a file. The build log and the contents of the delivered image have to supply that evidence.
 
@@ -86,10 +88,12 @@ These days, when I see a device in an enumeration listing and a file in a comple
 
 [Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/src/check_boot_order.py)
 
-[Early request test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L16)
+[Early request test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L16)
 
-[Missing module test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L24)
+[Missing module test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L24)
 
-[Copied package test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/tests/test_check_boot_order.py#L31)
+[Copied package test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L31)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order/ADR.md)
+[Unrelated module test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L62)
+
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/ADR.md)

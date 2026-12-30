@@ -36,9 +36,11 @@ This also puts the successful write back in its proper place. I still want the i
 
 The integration work involved choosing an alternative initialization binary supplied in the same SDK for the memory configuration and disabling a scan option in the loader configuration. My work included the configuration for that selection. The memory initialization implementation came from the SDK.
 
-I would be careful about turning that choice into a recommendation for another RK3588 layout. Having several binaries at hand says very little about the combinations that have been qualified. A change that produces a sensible map on one population still needs evidence on another. Even the question of which choices were tested together matters if someone wants to attribute the improvement to just one of them.
+I would be careful about turning that choice into a recommendation for another RK3588 layout. Having several binaries at hand says very little about the combinations that have been qualified. A change that produces a sensible map on one population still needs evidence on another. Even the question of which choices were tested together matters if someone wants to attribute the improvement to just one of them. The supplied binaries listed similar parameters but contained different code. The listings could not settle the choice, so it had to be tested on the board.
 
 On the board with the panic, replacing the stored loader was the relevant correction. The next startup gave us a chance to check the loader banner and the bank information before following the boot through to login. Each observation answered a different part of the original question.
+
+An earlier board had already pointed to this correction. The later image was still packed with the default loader, while the loader running during programming happened to be the suitable one. The banner shown during programming could have suggested that the stored image would boot with the same loader. The selection then moved into the build configuration so that an ordinary image would carry it.
 
 If the banner had stayed the same, I would have gone back to image assembly and selection. If the banner had changed but the map still described an impossible bank, I would have kept the investigation in early initialization. Reaching login with the intended map gave us a useful point from which to continue validation.
 
@@ -68,11 +70,15 @@ A reader might reasonably ask where the independent usable map comes from on a b
 
 ## The patch I wanted to retire
 
-An earlier board in the same line of work helps explain why the missing bank test matters to me. The project had tried a temporary change that removed a suspect upper bank. It offered a way to get further through startup while the memory description was under investigation.
+That earlier board is also why the missing bank test matters to me. The first temporary filter in the bootloader dropped every bank above a fixed address. It was reverted because a fuller memory configuration legitimately has memory there, and both configurations were meant to share an image. I suggested deciding by the capacity the bootloader had already detected. The next version did that and removed the one bank that appeared to have nothing behind it. The panic returned at the end of the next highest bank. This kernel's early allocator worked down from the top of the reported memory, so removing one bad entry had exposed another.
 
-I can see the appeal of leaving that change in place once a system becomes usable. A working console makes the rest of bring-up easier, and each subsequent successful boot makes the workaround feel a little safer. Yet the exclusion has a cost even on a board whose initialization has since been corrected. It can keep hiding good memory.
+The version after that removed every upper bank on the smaller configuration. Linux booted with far less memory than the board carried. We checked whether the filter had taken good memory. A read at the start of the removed bank triggered an abort, so the filter had not hidden a readable bank there. The missing capacity had a different cause. This loader had never described all of the real memory.
 
-On that earlier board, reads near the beginning, middle and end of the newly available bank succeeded. With the temporary exclusion reversed, the ordinary U-Boot path reported the expected capacity. Those observations supported restoring the normal reporting behavior. On the later board the exclusion was already gone, so there was no second patch removal to credit for the recovery.
+The filter had also spoiled the easiest test. With it in place, this board would boot whether or not a different initialization binary was any better. The next trial was therefore judged at the bootloader prompt, where the bank list could be read before the filter ran. This time the list contained a new bank.
+
+Reads near the beginning, middle and end of that bank succeeded. Leaving the filter installed would now have hidden a bank that could be read at every sampled point. Once it was reversed, the ordinary U-Boot path reported the expected capacity. On the later board the exclusion was already gone, so there was no second patch removal to credit for the recovery.
+
+The exercise keeps a small version of this sequence. One input declares two unusable banks and places a request in the higher one. A test removes that bank and moves the request to the new top of the map. It fails again until both are gone.
 
 I keep the limits of those reads in mind. They sampled locations. They left questions about other locations, repeated load and operation across temperature. A boot to login gives me a convenient environment for further work. I would still want a separate qualification effort before relying on the entire memory population under sustained use.
 
@@ -82,6 +88,8 @@ The next time a memory layout or a supplied loader changes, I would start with t
 
 [Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/src/check_map.py)
 
-[Boundary tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/tests/test_check_map.py#L13)
+[Boundary tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/tests/test_check_map.py#L13)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff/ADR.md)
+[Repeated removal test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/tests/test_check_map.py#L48)
+
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/ADR.md)

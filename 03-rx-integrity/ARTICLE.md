@@ -44,6 +44,8 @@ In the observed case, the disagreement was already present when the original buf
 
 That last sentence needs a careful reading. The earliest software observation in this experiment is still downstream of activity we could not see with those comparisons. Calling the buffer “original” is a convenience for identifying a point in the driver. It does not give me a recording of the bytes at every earlier instant.
 
+We could examine one stretch of the path before that first observation. PCIe offers an end-to-end CRC that is generated at the sender and checked at the receiver. With generation enabled on the interface and checking enabled at the host's PCIe port, the mismatch happened again and the port reported neither a CRC error nor a link error. Corruption between those two points became less likely. We could not rule out corruption before the CRC was generated.
+
 It is also possible for an instrumented check to have its own assumptions about packet boundaries or how a status field should be interpreted. I would review those assumptions before making a claim about a particular piece of silicon. Agreement between copies is useful because it narrows a question about changes between sampled points. Its reach ends at those points.
 
 ## Recovery that leaves the evidence intact
@@ -74,7 +76,9 @@ I would still ask for two separate pieces of evidence when accepting an image. S
 
 There is a cost to having the CPU perform work that the interface was expected to handle. I do not have a sustained CPU cost measurement for this case. For an object detection workload I would want to run the receive test alongside the intended application and examine resource use together with data integrity before deciding how much headroom remains.
 
-I also would not use the alternative driver trials to settle the physical cause. Some outcomes were inconclusive. A controlled comparison that changes the relevant hardware or examines the electrical conditions would answer questions that a driver setting alone cannot reach. The existing observations leave room for causes on the board and within the device, as well as questions about how their interaction is observed.
+Switching drivers looked like a direct way to find out whether the driver was involved, and the alternative produced a long clean run. That result was discarded. The traffic had arrived through another interface on the same network. Correcting the route did not rescue the experiment either, because this driver never reported a checksum as verified by the device. Without a positive verdict there was nothing for the independent check to contradict. Patching the driver to report one would have added a change that needed its own validation first, so the comparison ended there.
+
+The exercise includes that situation as a row with clean bytes and no device verdict. The classifier answers with insufficient evidence. A controlled comparison that changes the relevant hardware or examines the electrical conditions would address questions that a driver setting alone cannot reach. The existing observations leave room for causes on the board and within the device, as well as questions about how their interaction is observed.
 
 A board or driver change would be a good reason to repeat the controlled workload. So would an application change that leaves much less CPU time available. I would keep the original observations even if a later system passes with offload enabled. They explain why the policy exists and what evidence would justify revisiting it.
 
@@ -84,6 +88,8 @@ The most useful result for me was being able to give two different answers with 
 
 [Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/src/classify_rx.py)
 
-[Classification tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/tests/test_classify_rx.py#L17)
+[Classification tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/tests/test_classify_rx.py#L17)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity/ADR.md)
+[Missing verdict test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/tests/test_classify_rx.py#L49)
+
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/ADR.md)

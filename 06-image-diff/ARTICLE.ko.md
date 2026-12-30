@@ -40,7 +40,7 @@ SDK는 이전 배포본을 만들 때와 같을 수 있습니다. 그사이 SDK�
 
 패키지를 검토하다 보면 오버레이 선택을 놓치기 쉽습니다. 설치된 패키지 목록이 마지막 항목까지 일치하는 두 루트 파일시스템을 생각해 보겠습니다. 하나는 의도한 대상의 설정을 담고 있습니다. 다른 하나는 조립 중에 다른 대상의 설정을 가져왔습니다. 패키지 이름과 버전만 보는 비교라면 당연히 같다고 보고할 겁니다.
 
-그래서 공개 실습에 오버레이 비교를 넣었습니다. 예제에서 제안하는 예방책입니다. 이번 배포에서 잘못된 오버레이가 실제로 전달된 사례가 있었던 것은 아닙니다. 코드를 검토하는 사람에게 패키지 비교의 한계가 분명히 보이도록 하고 싶었습니다.
+그래서 공개 실습에 오버레이 비교를 넣었습니다. 예제에서 제안하는 예방책입니다. 이번 배포에서 잘못된 오버레이가 전달됐다고 보고할 사례는 없습니다. 코드를 검토하는 사람에게 패키지 비교의 한계가 분명히 보이도록 하고 싶었습니다. 규칙 자체는 프로젝트에서 이미 쓰던 오버레이 관리 방식을 바탕으로 정했습니다. 공통 오버레이를 대상별 오버레이와 분리하고, 그 결과로 나온 디렉터리 트리를 파일 단위로 비교한 적이 있습니다.
 
 ## 허용할 변경의 범위 정하기
 
@@ -70,7 +70,7 @@ JSON 파일 세 개를 중심으로 호스트 실습을 만들었습니다. 첫 
 
 여기까지 오면 무엇을 바꿨고 패키지 내용을 어떻게 확인했는지 설명할 수 있습니다. 그다음 질문에 답하려면 실제 대상 장치가 필요합니다. 설치 절차에서 이 산출물을 받아들일까요? 시스템이 의도한 구성으로 부팅할까요? 애플리케이션이 평소 서비스 계정으로 새 기능을 쓸 수 있을까요?
 
-보존한 기준 이미지를 준비해 두고 복구도 시험하고 싶습니다. 객체 검출 시스템이라면 프레임 하나를 따라가 애플리케이션을 통해 결과가 돌아오는 것까지 확인하는 것이 합리적인 기능 시험입니다. 제가 제안하는 인수 시험 절차입니다. 여기서 설명한 패키징 작업은 보드 부팅이나 애플리케이션 실행 결과를 보고할 단계까지 진행하지 않았습니다.
+일부 질문의 답은 패키징 작업이 끝난 뒤에 얻었습니다. 파생 이미지를 보드에 설치해 부팅했습니다. 패키지 목록과 버전 고정 상태, 패키지 데이터베이스 검사 결과는 의도한 대로였습니다. 객체 검출 애플리케이션은 설치만 하고 실행하지 않았으므로 새 기능을 제대로 쓰는지는 아직 알 수 없습니다. 이를 확인할 때는 평소 쓰는 서비스 계정으로 애플리케이션을 실행해 새 기능을 실제로 사용하는지 보고, 프레임 하나를 따라가 결과가 돌아오는 것까지 확인하겠습니다. 보존한 기준 이미지를 준비해 두고 복구도 시험하고 싶습니다. 이 글에서 보고하는 결과에는 두 시험 모두 포함되지 않습니다.
 
 변경 범위를 이렇게 좁게 유지하는 데도 비용이 듭니다. 누군가는 입력을 계속 쓸 수 있도록 관리하고 유지보수 업데이트를 어떻게 할지 따로 결정해야 합니다. 보안 수정에 새 기준 이미지가 필요하다면 범위를 다시 정하고 더 넓은 변경 사항을 검증하겠습니다. 한 번 오프라인 수정이 적절했다고 해서 다음 업데이트가 얼마나 시급한지 판단하는 데 큰 도움이 되지는 않습니다.
 
@@ -78,4 +78,4 @@ JSON 파일 세 개를 중심으로 호스트 실습을 만들었습니다. 첫 
 
 ## 예제 살펴보기
 
-[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/src/compare_release.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/tests/test_release.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/ADR.md) | [대조군](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/control.json) | [혼합 오버레이](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/mixed.json) | [페이로드 불일치](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/mismatch.json)
+[소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/src/compare_release.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/tests/test_release.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/06-image-diff/ADR.md) | [대조군](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/control.json) | [혼합 오버레이](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/mixed.json) | [페이로드 불일치](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff/fixtures/mismatch.json)

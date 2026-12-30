@@ -18,7 +18,7 @@ When I assemble a fresh image I can choose the package set before the board boot
 
 I used the distribution's package manager for the actual installations. Linux also had services available for saving a time value and for synchronizing the clock over a network. The integration work outside the SDK was deciding how much authority the installer should have over an existing system. I wanted the answer to be narrow enough to check after each invocation.
 
-One tempting approach in retrospect would be to replace the image. That gives me a familiar starting point for the software. It also makes me responsible for deciding which parts of the previous installation to carry across. For a limited change, I preferred to keep that larger question out of the procedure. The price was a fresh inspection of the machine every time the tool ran.
+Replacing the image was the familiar option, and it was ruled out at the start. Rewriting an installed system would have taken far longer than a few small additions justified, and it would have made me responsible for deciding which parts of the previous installation to carry across. The next question was where the new step should live. Adding it to the existing deployment tool would keep a single run per device, at the cost of changing and retesting something that already worked. I chose a separate tool. Each device needs one more run, and either job can be retried without repeating the other. The price was a fresh inspection of the machine every time the tool ran.
 
 The first checks concerned the target and the integrity of the offline bundle. I exercised the rejection paths with a wrong target and a damaged copy. Both stopped the procedure. I particularly wanted these checks on a repeat run. A machine that happens to have the requested packages already installed can otherwise make an unsuitable bundle appear to work perfectly.
 
@@ -46,13 +46,13 @@ If I were reviewing such a test, I would ask to see the first package state read
 
 ## A package can save time before the installer does
 
-The clock made the boundary between installation and operation unusually clear. There were two ways a time value could be written. Installing a package could itself cause a save. Separately, the installer could request an explicit first save. I could put a condition on the latter action without controlling everything the package did during setup.
+The clock made the boundary between installation and operation unusually clear. The package's setup script saves a time without asking whether the clock is right. The tool therefore redirects that first save to a temporary file. If the machine has no saved value and the clock has not been synchronized, the tool stores the build time of the verified image as a floor and marks the explicit save of the current time as pending. A later run on a synchronized clock is designed to perform that save. I have not confirmed this last step on the board.
 
-I required evidence of synchronization before the tool requested its own save. In a place with limited connectivity, that evidence might arrive well after the package manager had finished. The existence of a saved value could easily tempt someone to conclude the condition had already been met. Its presence alone told me nothing about which path had written it.
+Before the explicit save the tool asks for two signs of synchronization. One is the system's own flag. The other is a time server that the service has actually selected. On the board the flag was set while no server had been selected. Checking the flag alone would have allowed the save without a time source to point to. The protection covers installation only. Afterward the package saves the time on its own schedule without this check.
 
 Imagine saving a perfectly accurate reading just before shutting down a board. When the board starts up again, restoring that reading gives it a point in the past. To know the current time it also needs some way to account for the interval while it was off. The longer the interval, the easier it is to see why those are different checks.
 
-I saw a saved time restored through reboot. The power loss check still fell short of establishing that the board had recovered the actual time. I would keep both observations in the handover. The restore behavior is useful information when investigating startup, and the unresolved accuracy check matters to anyone trying to place a detection event on a timeline.
+I saw a saved time restored through reboot. The restored value was the floor, so this showed that restoration worked in that run and said nothing about a synchronized clock. The power loss check still fell short of establishing that the board had recovered the actual time. I would keep both observations in the handover. The restore behavior is useful information when investigating startup, and the unresolved accuracy check matters to anyone trying to place a detection event on a timeline.
 
 An operator encountering this result needs a useful next action. I would have them look for evidence of synchronization, then check whether the explicit save took place under that condition. Reapplying a package to see whether its installation script writes a newer value would make the history harder to interpret.
 
@@ -64,7 +64,9 @@ Try the duplicate fixture with the normal one open beside it. The final package 
 
 The unsynchronized fixture has a different purpose. Its package checks succeed and its explicit save has correctly been deferred. I made the overall command return a nonzero status because this particular exercise asks for a complete handover including the clock. The diagnostic preserves the package result and identifies the outstanding condition. An acceptance test limited to packages could stop earlier.
 
-The record also has a limit worth keeping in mind. Two flags tell me whether synchronization and an explicit save were reported. To prove which came first I would need a sequence of events from the target.
+A companion fixture sets the system flag and leaves the time server unselected. Its explicit save must stay deferred as well. A checker that read only the flag would conclude that the current time was ready to be saved.
+
+The record also has a limit worth keeping in mind. The flags tell me whether synchronization and an explicit save were reported. To prove which came first I would need a sequence of events from the target.
 
 The exercise takes the reported bundle check on trust. It has no access to the machine that produced the record and cannot tell whether a package script wrote a time value. That keeps the test small enough to change one fact at a time. It also makes clear what I would have to observe on the target to support a real handover.
 
@@ -78,10 +80,12 @@ An empty action list on the second run was a satisfying result because I could e
 
 ## Explore the example
 
-[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/src/check_install.py)
+[Python checker](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/src/check_install.py)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/fixtures/duplicate.json)
+[Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/fixtures/duplicate.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/tests/test_check_install.py)
+[System flag without a selected server](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/fixtures/flag_only.json)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry/ADR.md)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/tests/test_check_install.py)
+
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/ADR.md)

@@ -16,11 +16,13 @@ For a person using the tool, the distinction is quite practical. The device can 
 
 My starting point was a provisioning workflow that temporarily changed the host network so the computer could talk to a device. This is easy to lose sight of when most of the engineering work concerns the board. The setting I needed to undo lived on the computer running the tool. I could investigate that setting without changing anything in the Linux network driver on the target.
 
+An earlier board setup tool had already shown what this could cost. Adding a temporary address to an adapter on a development workstation switched off DHCP there. The workstation lost its network until the setting was put back by hand. The first rule that came out of it was simple. The tool should leave the host network alone.
+
+The device work still needed that address. One idea was to add it only to the temporary configuration store, in the hope that DHCP would survive. A test showed that it did not, and a guard in the script put the setting back. The rule was then reversed. The tool would make the change itself, on one dedicated adapter, after recording the original state, and it would restore and check that state before finishing. The rule for choosing that adapter also had to be revised. Refusing any adapter with a default route sounded safe, but the dedicated adapter had one too, so the tool always refused. The useful question was whether the workstation would still have another default route after the change.
+
 The host operating system already knew how to manage adapters and obtain a lease through DHCP. An existing deployment tool also had a recovery procedure. My work on the offline installer involved connecting it to the recovery state and locking arrangements that the tools could share. I wanted a later recovery attempt to understand the change made by the earlier operation, even when a different tool started recovery.
 
 I started by separating the adapter the procedure could change from the one it had to leave alone. In the board checks I could look for the removal of the temporary address and examine the wireless lease. I also compared the wired settings. That last comparison mattered because getting a working connection on one adapter can hide a change to another.
-
-A useful way to review a proposed cleanup is to ask what it would do to a carefully configured wired connection if the wireless side failed. A general network reset might be convenient for the author of a tool. It gives the operator a much larger problem if unrelated settings disappear. Keeping the change local also makes the before and after evidence easier to interpret.
 
 ## When a difference is acceptable
 
@@ -52,7 +54,7 @@ For the person reading a completion message, the most expensive ambiguity may be
 
 The reverse combination is possible too. If a transfer stops and the host settings are restored successfully, the operator can return to ordinary network use while investigating what reached the board. A clean workstation gives me very little evidence about the state of the interrupted installation. I want both outcomes to survive whichever operation happens to finish last.
 
-I exercised the first installation and the repeat run with the actual board and host. My evidence for transfer interruption, permission errors and failed recovery came from simulations. These are useful cases for reviewing the decisions a tool makes after an error. They leave open how the operating system and the running processes will interact during a real interruption.
+I exercised the first installation and the repeat run with the actual board and host. For this installer, my evidence for transfer interruption, permission errors and failed recovery came from simulations. A related deployment tool ran into a real failure. The wireless link dropped while the tool was connecting. The retry stopped when it found that traffic would leave through the wired adapter, and the temporary address was removed and DHCP came back. A second run completed. That covers a failure while connecting. I have not tested a link lost halfway through a transfer on real hardware.
 
 In particular, I did not establish immediate recovery after a forced exit. I also did not verify simultaneous operation with another tool on the live setup. Those are the cases I would prioritize before giving anyone a timing guarantee about recovery. A record left for the next invocation can be valuable even if nobody starts that invocation for some time.
 
@@ -61,6 +63,8 @@ In particular, I did not establish immediate recovery after a forced exit. I als
 To make the comparison easy to run elsewhere, I built a small checker around fictional adapters named radio and cable. In the renewal example the wireless lease label changes from old to new. The cable retains its fixed profile. The record names the owner and the target, and the history shows a single restore between lock acquisition and release.
 
 The residual example keeps the successful device result and changes one piece of recovery evidence. The temporary setting is still there. Running the checker prints a completed device result alongside a failed host result. I find that combination a useful test of any interface that tries to condense a long provisioning operation into a short message.
+
+A quieter failure removes the temporary setting and leaves the radio on a fixed policy with its old address label. Checking only for the temporary address, or comparing only the labels, would miss it. The checker still reports a failed host recovery because the dynamic policy never came back. That was the side effect that had cut off the workstation.
 
 The active owner example asks an earlier question. Should recovery proceed at all? The record is still in use and the history is empty. The checker reports that recovery is blocked. Calling this a failed attempt to restore the adapter would imply that someone had already tried to change it. The distinction affects what I would investigate next.
 
@@ -80,6 +84,8 @@ The first run taught me more than the second because I had to explain a differen
 
 [Synthetic input](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/fixtures/residual.json)
 
-[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/tests/test_check_host_restore.py)
+[Lost address policy](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/10-host-network-restore/fixtures/policy_lost.json)
 
-[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore/ADR.md)
+[Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/10-host-network-restore/tests/test_check_host_restore.py)
+
+[Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/10-host-network-restore/ADR.md)
