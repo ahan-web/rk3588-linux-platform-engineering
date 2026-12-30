@@ -1,0 +1,35 @@
+{
+  "target_ok": true,
+  "bundle_ok": false,
+  "requested": [
+    "sample-view",
+    "sample-clock"
+  ],
+  "before": {
+    "sample-view": "missing",
+    "sample-clock": "installed"
+  },
+  "applied": [
+    "sample-view"
+  ],
+  "after": {
+    "sample-view": "installed",
+    "sample-clock": "installed"
+  },
+  "reapplied": [],
+  "retry": {
+    "sample-view": "installed",
+    "sample-clock": "installed"
+  },
+  "holds_before": [
+    "sample-base"
+  ],
+  "holds_after": [
+    "sample-base"
+  ],
+  "holds_retry": [
+    "sample-base"
+  ],
+  "synchronized": true,
+  "explicit_save": true
+}
