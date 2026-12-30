@@ -42,25 +42,25 @@ You can read the folders in order or start with the symptom in front of you. The
 
 ## From reset to a usable device
 
-[01. Why Did the Kernel Panic After a Successful Flash?](../01-ddr-handoff/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/01-ddr-handoff)
+[01. Why Did the Kernel Panic After a Successful Flash?](../01-ddr-handoff/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/01-ddr-handoff)
 
 Follow an allocation back to the memory map handed to Linux. The case I would try after the overrun is the one where every request fits. An earlier workaround could keep the machine moving by hiding a bank, and a passing request list alone would miss the loss of usable memory.
 
-[02. Which PCIe Controller Owns This Lane?](../02-pcie-routing/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/02-pcie-routing)
+[02. Which PCIe Controller Owns This Lane?](../02-pcie-routing/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/02-pcie-routing)
 
 I had a convincing reset signal and an unhelpful assumption about numbering. Trace the endpoint through the physical lane and the PHY reference. Once the route changes, it is worth asking which earlier attempts still tell you anything about that particular device.
 
-[03. When the NIC Says the Checksum Is Good](../03-rx-integrity/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/03-rx-integrity)
+[03. When the NIC Says the Checksum Is Good](../03-rx-integrity/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/03-rx-integrity)
 
 A basic exchange worked while a larger receive could stall. Compare the device verdict with a check of the bytes available to software. A successful retry is worth recording alongside the first discrepancy, especially when you still have an open question about its physical cause.
 
-[04. Why Was the Firmware Missing from a Complete Image?](../04-rootfs-order/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/04-rootfs-order)
+[04. Why Was the Firmware Missing from a Complete Image?](../04-rootfs-order/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/04-rootfs-order)
 
 One device needed a file before its filesystem was mounted. In a later case the driver module itself was absent. Both endpoints could appear during enumeration. Putting the build order beside the boot order helps explain why those cases called for different interventions.
 
 ## Following a frame and the system around it
 
-[05. Which Video Node Feeds the Detector?](../05-camera-handoff/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/05-camera-handoff)
+[05. Which Video Node Feeds the Detector?](../05-camera-handoff/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/05-camera-handoff)
 
 A sensor could answer while the graph still lacked a link. Once the picture was available, I had to explain which output the application should use. The lab proposes a frame description with enough information to find the start of the next row and decide when a buffer can be returned.
 
@@ -68,7 +68,7 @@ A sensor could answer while the graph still lacked a link. Once the picture was 
 
 A small package request brought a much wider set of potential changes into view. Start by repacking an unchanged baseline. That control helps explain a difference in the package header before you compare the payload and decide whether the intended addition stayed within scope.
 
-[07. Measuring DDR Activity on RK3588](../07-dfi-snapshot/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/07-dfi-snapshot)
+[07. Measuring DDR Activity on RK3588](../07-dfi-snapshot/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/07-dfi-snapshot)
 
 An extra query could disturb counters already used by the memory controller policy. The investigation led to a shared snapshot. In the lab, independent readers can agree on every sample they have in common while still leaving substantial time unobserved. The counts stay raw and describe activity across the system.
 
@@ -78,11 +78,11 @@ A transfer stopped before the board received the trial image. The original kerne
 
 ## What happens on the next run?
 
-[09. Designing a Restartable Offline Linux Installer](../09-offline-install-retry/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/09-offline-install-retry)
+[09. Designing a Restartable Offline Linux Installer](../09-offline-install-retry/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/09-offline-install-retry)
 
 Run an installer again and an empty action list can be the right result. The exercise checks it against the state left by the previous run. It also preserves a separate question about the clock, since restoring a saved time after reboot can leave actual timekeeping unresolved.
 
-[10. Restoring the Host Network After Device Provisioning](../10-host-network-restore/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/10-host-network-restore)
+[10. Restoring the Host Network After Device Provisioning](../10-host-network-restore/ARTICLE.md) · [Lab folder](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/10-host-network-restore)
 
 A successful installation still left the workstation to check. A new wireless lease could be legitimate. A temporary setting left behind was a different matter. The lab asks who owns a recovery record before accepting evidence that cleanup completed.
 

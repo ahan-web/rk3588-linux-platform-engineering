@@ -42,25 +42,25 @@
 
 ## 리셋부터 장치를 쓸 수 있을 때까지
 
-[01. 플래시 기록에 성공했는데 왜 커널 패닉이 발생했을까요?](../01-ddr-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/01-ddr-handoff)
+[01. 플래시 기록에 성공했는데 왜 커널 패닉이 발생했을까요?](../01-ddr-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/01-ddr-handoff)
 
 메모리 할당을 거슬러 올라가 Linux에 전달된 메모리 맵을 살펴봅니다. 경계를 넘는 사례를 확인한 다음에는 모든 요청이 범위에 들어오는 경우를 시험해 보겠습니다. 예전에 쓴 임시방편으로 뱅크 하나를 숨기면 시스템이 계속 동작할 수 있었습니다. 요청 목록이 모두 통과했다는 사실만으로는 사용 가능한 메모리가 줄어든 것을 알아차리기 어렵습니다.
 
-[02. 이 레인은 어느 PCIe 컨트롤러에 연결될까요?](../02-pcie-routing/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/02-pcie-routing)
+[02. 이 레인은 어느 PCIe 컨트롤러에 연결될까요?](../02-pcie-routing/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/02-pcie-routing)
 
 리셋 신호는 분명했지만 제가 번호 체계를 잘못 짚었습니다. 엔드포인트에서 물리 레인과 PHY 참조를 따라가 봅니다. 경로가 달라지면 이전 시도 중 무엇이 그 장치에 대해 여전히 유효한 근거인지 다시 따져 볼 만합니다.
 
-[03. NIC는 체크섬이 정상이라고 하는데](../03-rx-integrity/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/03-rx-integrity)
+[03. NIC는 체크섬이 정상이라고 하는데](../03-rx-integrity/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/03-rx-integrity)
 
 기본적인 통신은 됐지만 더 큰 데이터를 받다가 멈출 때가 있었습니다. 장치의 판정과 소프트웨어에서 읽을 수 있는 바이트를 검사한 결과를 비교합니다. 특히 물리적 원인이 아직 불분명하다면 첫 불일치와 함께 재시도에 성공했다는 사실도 기록할 가치가 있습니다.
 
-[04. 완성된 이미지에서 왜 펌웨어를 찾지 못했을까요?](../04-rootfs-order/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/04-rootfs-order)
+[04. 완성된 이미지에서 왜 펌웨어를 찾지 못했을까요?](../04-rootfs-order/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/04-rootfs-order)
 
 한 장치에는 파일시스템을 마운트하기 전부터 그 안에 있는 파일이 필요했습니다. 이후에 만난 사례에서는 드라이버 모듈 자체가 빠져 있었습니다. 두 경우 모두 장치 열거 단계에서 엔드포인트가 보일 수 있었습니다. 빌드 순서와 부팅 순서를 나란히 놓고 보면 왜 서로 다른 조치가 필요했는지 이해하기 쉽습니다.
 
 ## 프레임과 그 주변 시스템을 따라가며
 
-[05. 검출기는 어느 비디오 노드에서 프레임을 받을까요?](../05-camera-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/05-camera-handoff)
+[05. 검출기는 어느 비디오 노드에서 프레임을 받을까요?](../05-camera-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/05-camera-handoff)
 
 그래프에 링크가 빠져 있어도 센서는 응답할 수 있었습니다. 영상이 나온 뒤에는 애플리케이션에서 어느 출력을 써야 할지 설명해야 했습니다. 실습에서는 다음 행의 시작 위치를 찾고 버퍼를 언제 반환할 수 있는지 판단하는 데 필요한 정보를 프레임과 함께 전달하는 방식을 제안합니다.
 
@@ -68,9 +68,9 @@
 
 간단한 패키지 추가 요청을 계기로 예상보다 훨씬 많은 부분이 바뀔 수 있다는 사실을 알게 됐습니다. 먼저 기준 이미지를 수정 없이 다시 패키징합니다. 이렇게 만든 대조군을 기준으로 패키지 헤더의 차이를 해석한 다음 페이로드를 비교해 의도한 추가 작업이 허용 범위 안에 머물렀는지 판단합니다.
 
-[07. RK3588에서 DDR 활동 측정하기](../07-dfi-snapshot/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/07-dfi-snapshot)
+[07. RK3588에서 DDR 활동 측정하기](../07-dfi-snapshot/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/07-dfi-snapshot)
 
-조회 한 번을 추가하는 것만으로 메모리 컨트롤러 정책에서 이미 사용 중인 카운터에 영향을 줄 수 있었습니다. 조사 끝에 스냅샷을 공유하는 방식을 택했습니다. 실습에서는 두 측정 주체가 독립적으로 스냅샷을 읽을 때 공통으로 확보한 표본의 값이 모두 일치해도 상당한 시간 구간이 관측에서 빠질 수 있습니다. 카운터 값은 원시값으로 유지하며 시스템 전체의 활동을 나타냅니다.
+조회 한 번을 추가하는 것만으로 메모리 컨트롤러 정책에서 이미 사용 중인 카운터에 영향을 줄 수 있었습니다. 조사 끝에 스냅샷을 공유하는 방식을 택했습니다. 실습에서는 서로 다른 시점에 스냅샷을 읽는 두 수집기를 모사합니다. 공통으로 확보한 표본의 값이 모두 일치해도 상당한 시간 구간이 관측에서 빠질 수 있습니다. 카운터 값은 원시값으로 유지하며 시스템 전체의 활동을 나타냅니다.
 
 [08. 설치된 이미지를 교체하지 않고 수정한 Linux 커널 시험하기](../08-ram-boot-verification/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/08-ram-boot-verification)
 
@@ -78,11 +78,11 @@
 
 ## 다시 실행하면 어떻게 될까요?
 
-[09. 다시 실행할 수 있는 오프라인 Linux 설치 프로그램 설계하기](../09-offline-install-retry/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/09-offline-install-retry)
+[09. 다시 실행할 수 있는 오프라인 Linux 설치 프로그램 설계하기](../09-offline-install-retry/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/09-offline-install-retry)
 
 설치 프로그램을 다시 실행할 때는 수행할 작업이 하나도 없는 것이 정상일 수도 있습니다. 실습에서는 이전 실행이 남긴 상태에 비춰 작업 목록이 비어 있는 것이 맞는지 확인합니다. 재부팅 후 저장해 둔 시각을 복원해도 정확한 시각을 유지할 수 있는지는 여전히 불분명하므로 시계 문제는 별도로 다룹니다.
 
-[10. 장치 프로비저닝 후 호스트 네트워크 복원하기](../10-host-network-restore/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/10-host-network-restore)
+[10. 장치 프로비저닝 후 호스트 네트워크 복원하기](../10-host-network-restore/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/a3fc5d84528ca07e3c3946bdb8fa1421c6ca9627/10-host-network-restore)
 
 설치에 성공한 뒤에도 작업용 컴퓨터를 확인해야 했습니다. 무선 인터페이스가 새 주소를 임대받는 것은 정상일 수 있었습니다. 임시 설정이 그대로 남는 경우는 달랐습니다. 실습에서는 정리를 마쳤다는 근거를 받아들이기 전에 복구 기록의 소유 주체를 확인합니다.
 
