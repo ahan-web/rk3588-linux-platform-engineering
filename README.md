@@ -35,6 +35,24 @@ request [19, 21) outside declared map
 request [19, 21) outside accessible map
 ```
 
+## Articles / 아티클
+
+| No. | Title / 제목 | English | 한국어 | Cover |
+| --- | --- | --- | --- | --- |
+| 00 | What Does a Vendor BSP Leave to the Board Engineer?<br>벤더가 BSP를 제공하면 보드 엔지니어는 어떤 일을 더 해야 할까요? | [English](00-overview/ARTICLE.md) | [한국어](00-overview/ARTICLE.ko.md) | [Cover](00-overview/cover.png) |
+| 01 | Why Did the Kernel Panic After a Successful Flash?<br>플래시 기록에 성공했는데 왜 커널 패닉이 발생했을까요? | [English](01-ddr-handoff/ARTICLE.md) | [한국어](01-ddr-handoff/ARTICLE.ko.md) | [Cover](01-ddr-handoff/cover.png) |
+| 02 | Which PCIe Controller Owns This Lane?<br>이 레인은 어느 PCIe 컨트롤러에 연결될까요? | [English](02-pcie-routing/ARTICLE.md) | [한국어](02-pcie-routing/ARTICLE.ko.md) | [Cover](02-pcie-routing/cover.png) |
+| 03 | When the NIC Says the Checksum Is Good<br>NIC는 체크섬이 정상이라고 하는데 | [English](03-rx-integrity/ARTICLE.md) | [한국어](03-rx-integrity/ARTICLE.ko.md) | [Cover](03-rx-integrity/cover.png) |
+| 04 | Why Was the Firmware Missing from a Complete Image?<br>완성된 이미지에서 왜 펌웨어를 찾지 못했을까요? | [English](04-rootfs-order/ARTICLE.md) | [한국어](04-rootfs-order/ARTICLE.ko.md) | [Cover](04-rootfs-order/cover.png) |
+| 05 | Which Video Node Feeds the Detector?<br>검출기는 어느 비디오 노드에서 프레임을 받을까요? | [English](05-camera-handoff/ARTICLE.md) | [한국어](05-camera-handoff/ARTICLE.ko.md) | [Cover](05-camera-handoff/cover.png) |
+| 06 | What Changed Inside the Release Image?<br>배포 이미지 안에서 무엇이 바뀌었을까요? | [English](06-image-diff/ARTICLE.md) | [한국어](06-image-diff/ARTICLE.ko.md) | [Cover](06-image-diff/cover.png) |
+| 07 | Measuring DDR Activity on RK3588<br>RK3588에서 DDR 활동 측정하기 | [English](07-dfi-snapshot/ARTICLE.md) | [한국어](07-dfi-snapshot/ARTICLE.ko.md) | [Cover](07-dfi-snapshot/cover.png) |
+| 08 | Testing a Modified Linux Kernel Without Replacing the Installed Image<br>설치된 이미지를 교체하지 않고 수정한 Linux 커널 시험하기 | [English](08-ram-boot-verification/ARTICLE.md) | [한국어](08-ram-boot-verification/ARTICLE.ko.md) | [Cover](08-ram-boot-verification/cover.png) |
+| 09 | Designing a Restartable Offline Linux Installer<br>다시 실행할 수 있는 오프라인 Linux 설치 프로그램 설계하기 | [English](09-offline-install-retry/ARTICLE.md) | [한국어](09-offline-install-retry/ARTICLE.ko.md) | [Cover](09-offline-install-retry/cover.png) |
+| 10 | Restoring the Host Network After Device Provisioning<br>장치 프로비저닝 후 호스트 네트워크 복원하기 | [English](10-host-network-restore/ARTICLE.md) | [한국어](10-host-network-restore/ARTICLE.ko.md) | [Cover](10-host-network-restore/cover.png) |
+| 11 | Debugging an Xorg Initialization Conflict<br>Xorg 초기화 충돌 디버깅하기 | [English](11-xorg-screen-init/ARTICLE.md) | [한국어](11-xorg-screen-init/ARTICLE.ko.md) | [Cover](11-xorg-screen-init/cover.png) |
+| 12 | When SD Bus Width Changes CRC Errors<br>SD 버스 폭에 따라 CRC 오류가 달라질 때 | [English](12-sd-bus-width/ARTICLE.md) | [한국어](12-sd-bus-width/ARTICLE.ko.md) | [Cover](12-sd-bus-width/cover.png) |
+
 ## Reading order
 
 Start with the linked folder README and its example inputs. Follow one decision through `src/`, then change your prediction for a failure case and check it against `tests/`. Finish with the architecture decision record in `ADR.md` for the alternatives and the cost of the choice.
@@ -68,6 +86,7 @@ To run all suites from the repository root in a POSIX shell, use a separate work
 
 ```sh
 for lab in [0-9][0-9]-*/; do
+    [ "$lab" = "00-overview/" ] && continue
     (cd "$lab" && python3 -B -m unittest discover -s tests -v) || exit 1
 done
 ```

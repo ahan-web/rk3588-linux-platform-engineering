@@ -1,5 +1,7 @@
 # Designing a Restartable Offline Linux Installer
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Start with the requested packages in `normal.json`. Compare each snapshot with the actions that led to the next one. The hold list covers packages whose update policy must stay intact. Check time readiness last. An overall pass requires both synchronization and an explicit save to be reported. The model trusts that a reported save followed synchronization. The two flags alone cannot prove the event order.

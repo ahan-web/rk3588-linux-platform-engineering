@@ -1,5 +1,7 @@
 # Which Video Node Feeds the Detector?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 The SDK supplied the camera driver, input and image processing support, and tuning assets. Integration involved checking power settings against the device tree, tracing links and configuring the display path. This new host exercise turns those manual checks into a proposed selection rule.
 
 ## Reading order

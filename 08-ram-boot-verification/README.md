@@ -1,5 +1,7 @@
 # Testing a Modified Linux Kernel Without Replacing the Installed Image
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Existing U-Boot transfer and RAM boot facilities and the serial console supported a temporary instrumented kernel. The integration packaged the trial image and checked the installed state before and after. This new checker reads a fictional record and issues two verdicts.
 
 ## Reading order

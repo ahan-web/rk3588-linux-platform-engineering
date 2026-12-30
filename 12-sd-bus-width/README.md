@@ -1,5 +1,7 @@
 # When SD Bus Width Changes CRC Errors
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Read the rows for one fictional card in `matrix.json` before comparing cards. Both clock labels occur at each width. A row records command, read, write and hash in order. Null means no observation. Stop at the first failure or gap. A missing first stage means untested, while a missing later stage after success means incomplete. Every cell must have a row, including untested cells.

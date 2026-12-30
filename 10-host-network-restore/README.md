@@ -1,5 +1,7 @@
 # Restoring the Host Network After Device Provisioning
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Compare the radio and cable in `renewal.json`. Only the radio belongs to the provisioning job. The journal must match the job and target, and the owner must have stopped before recovery. The history models a single serialized cleanup. The lease labels stand for observed DHCP assignments.

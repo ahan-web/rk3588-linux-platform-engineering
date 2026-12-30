@@ -1,5 +1,7 @@
 # Which PCIe Controller Owns This Lane?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Start with [wiring.csv](fixtures/wiring.csv). Pick the wired device and record lane-2 and reset group amber. Find lane-2 in the PHY table of [tree.json](fixtures/tree.json). That selects north. Find every enabled controller referring to north. Only port-1 qualifies. Check its reset group against amber, then repeat for the radio.

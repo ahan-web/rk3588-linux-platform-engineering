@@ -1,5 +1,7 @@
 # When the NIC Says the Checksum Is Good
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Read [events.csv](fixtures/events.csv) as one synthetic record per initial receive attempt. Compare the NIC verdict with an independent check of the original bytes. Then inspect original versus immediate copy and copy versus later buffer. A retry has its own outcome.

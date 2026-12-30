@@ -1,5 +1,7 @@
 # Measuring DDR Activity on RK3588
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 An existing DMC policy used DFI counters for memory frequency decisions. The integration copied per-channel readings at the existing collection point and exposed a read-only snapshot. This new host example checks accounting on a fictional two-channel trace.
 
 ## Reading order

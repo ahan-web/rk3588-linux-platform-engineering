@@ -1,5 +1,7 @@
 # Debugging an Xorg Initialization Conflict
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Trace `mixed.json` in order. Each usable property contributes its name and first value. Zero is valid. A null or empty array contributes nothing. The expected pairs check that processing reaches the later property. Compare the package labels independently.

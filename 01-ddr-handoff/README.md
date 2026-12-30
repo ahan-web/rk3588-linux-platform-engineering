@@ -1,5 +1,7 @@
 # Why Did the Kernel Panic After a Successful Flash?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Open [handoff.json](fixtures/handoff.json). Identify the writer and next boot loader separately. Both maps describe the next boot. The writer label is provenance only. Each pair means [start, end) in invented block units. Block 19 belongs to [12, 20), block 20 does not.

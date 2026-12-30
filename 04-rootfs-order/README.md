@@ -1,5 +1,7 @@
 # Why Was the Firmware Missing from a Complete Image?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 ## Reading order
 
 Read the invented build steps in [complete.json](fixtures/complete.json) from left to right. Compare the sealed inventory with the recipe. A modular driver needs a built module by assembly time. The firmware package must be copied and installed before sealing.

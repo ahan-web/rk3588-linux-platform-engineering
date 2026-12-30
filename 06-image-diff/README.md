@@ -1,5 +1,7 @@
 # What Changed Inside the Release Image?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 The project supplied a preserved baseline and the SDK provided packaging tools. The release work installed selected additions offline into a copy and checked a control repack. This new comparator models the allowed differences with fictional package names and color labels.
 
 ## Reading order
