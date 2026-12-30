@@ -1,0 +1,7 @@
+{
+  "standalone": "{\"packages\":{\"canvas\":\"blue\",\"brush\":\"amber\",\"ruler\":\"lime\"},\"held\":[\"canvas\"],\"overlays\":[\"shared\",\"tile\"]}",
+  "package": {
+    "time": "late",
+    "payload": "{\"packages\":{\"canvas\":\"blue\",\"brush\":\"amber\",\"ruler\":\"lime\"},\"held\":[\"canvas\"],\"overlays\":[\"shared\",\"tile\"]} "
+  }
+}
