@@ -1,0 +1,33 @@
+{
+  "properties": [
+    {
+      "name": "tone",
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "hint",
+      "values": null
+    },
+    {
+      "name": "scale",
+      "values": [
+        2,
+        3
+      ]
+    }
+  ],
+  "expected": [
+    [
+      "tone",
+      0
+    ],
+    [
+      "scale",
+      2
+    ]
+  ],
+  "expected_package": "guarded",
+  "installed_package": "guarded"
+}
