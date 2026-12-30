@@ -42,33 +42,33 @@
 
 ## 리셋부터 장치를 쓸 수 있을 때까지
 
-[01. 플래시 기록에 성공했는데 왜 커널 패닉이 발생했을까요?](../01-ddr-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/01-ddr-handoff)
+[01. 플래시 기록에 성공했는데 왜 커널 패닉이 발생했을까요?](../01-ddr-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/01-ddr-handoff)
 
 메모리 할당을 거슬러 올라가 Linux에 전달된 메모리 맵을 살펴봅니다. 경계를 넘는 사례를 확인한 다음에는 모든 요청이 범위에 들어오는 경우를 시험해 보겠습니다. 예전에 쓴 임시방편으로 뱅크 하나를 숨기면 시스템이 계속 동작할 수 있었습니다. 요청 목록이 모두 통과했다는 사실만으로는 사용 가능한 메모리가 줄어든 것을 알아차리기 어렵습니다.
 
-[02. 이 레인은 어느 PCIe 컨트롤러에 연결될까요?](../02-pcie-routing/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing)
+[02. 이 레인은 어느 PCIe 컨트롤러에 연결될까요?](../02-pcie-routing/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/02-pcie-routing)
 
 리셋 신호는 분명했지만 제가 번호 체계를 잘못 짚었습니다. 엔드포인트에서 물리 레인과 PHY 참조를 따라가 봅니다. 경로가 달라지면 이전 시도 중 무엇이 그 장치에 대해 여전히 유효한 근거인지 다시 따져 볼 만합니다.
 
-[03. NIC는 체크섬이 정상이라고 하는데](../03-rx-integrity/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/03-rx-integrity)
+[03. NIC는 체크섬이 정상이라고 하는데](../03-rx-integrity/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/03-rx-integrity)
 
 기본적인 통신은 됐지만 더 큰 데이터를 받다가 멈출 때가 있었습니다. 장치의 판정과 소프트웨어에서 읽을 수 있는 바이트를 검사한 결과를 비교합니다. 특히 물리적 원인이 아직 불분명하다면 첫 불일치와 함께 재시도에 성공했다는 사실도 기록할 가치가 있습니다.
 
-[04. 완성된 이미지에서 왜 펌웨어를 찾지 못했을까요?](../04-rootfs-order/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/04-rootfs-order)
+[04. 완성된 이미지에서 왜 펌웨어를 찾지 못했을까요?](../04-rootfs-order/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/04-rootfs-order)
 
 한 장치에는 파일시스템을 마운트하기 전부터 그 안에 있는 파일이 필요했습니다. 이후에 만난 사례에서는 드라이버 모듈 자체가 빠져 있었습니다. 두 경우 모두 장치 열거 단계에서 엔드포인트가 보일 수 있었습니다. 빌드 순서와 부팅 순서를 나란히 놓고 보면 왜 서로 다른 조치가 필요했는지 이해하기 쉽습니다.
 
 ## 프레임과 그 주변 시스템을 따라가며
 
-[05. 검출기는 어느 비디오 노드에서 프레임을 받을까요?](../05-camera-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/05-camera-handoff)
+[05. 검출기는 어느 비디오 노드에서 프레임을 받을까요?](../05-camera-handoff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/05-camera-handoff)
 
 그래프에 링크가 빠져 있어도 센서는 응답할 수 있었습니다. 영상이 나온 뒤에는 애플리케이션에서 어느 출력을 써야 할지 설명해야 했습니다. 실습에서는 다음 행의 시작 위치를 찾고 버퍼를 언제 반환할 수 있는지 판단하는 데 필요한 정보를 프레임과 함께 전달하는 방식을 제안합니다.
 
-[06. 배포 이미지 안에서 무엇이 바뀌었을까요?](../06-image-diff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/06-image-diff)
+[06. 배포 이미지 안에서 무엇이 바뀌었을까요?](../06-image-diff/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/06-image-diff)
 
 간단한 패키지 추가 요청을 계기로 예상보다 훨씬 많은 부분이 바뀔 수 있다는 사실을 알게 됐습니다. 먼저 기준 이미지를 수정 없이 다시 패키징합니다. 이렇게 만든 대조군을 기준으로 패키지 헤더의 차이를 해석한 다음 페이로드를 비교해 의도한 추가 작업이 허용 범위 안에 머물렀는지 판단합니다.
 
-[07. RK3588에서 DDR 활동 측정하기](../07-dfi-snapshot/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot)
+[07. RK3588에서 DDR 활동 측정하기](../07-dfi-snapshot/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/07-dfi-snapshot)
 
 조회 한 번을 추가하는 것만으로 메모리 컨트롤러 정책에서 이미 사용 중인 카운터에 영향을 줄 수 있었습니다. 조사 끝에 스냅샷을 공유하는 방식을 택했습니다. 실습에서는 두 측정 주체가 독립적으로 스냅샷을 읽을 때 공통으로 확보한 표본의 값이 모두 일치해도 상당한 시간 구간이 관측에서 빠질 수 있습니다. 카운터 값은 원시값으로 유지하며 시스템 전체의 활동을 나타냅니다.
 
@@ -78,19 +78,19 @@
 
 ## 다시 실행하면 어떻게 될까요?
 
-[09. 다시 실행할 수 있는 오프라인 Linux 설치 프로그램 설계하기](../09-offline-install-retry/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/09-offline-install-retry)
+[09. 다시 실행할 수 있는 오프라인 Linux 설치 프로그램 설계하기](../09-offline-install-retry/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/09-offline-install-retry)
 
 설치 프로그램을 다시 실행할 때는 수행할 작업이 하나도 없는 것이 정상일 수도 있습니다. 실습에서는 이전 실행이 남긴 상태에 비춰 작업 목록이 비어 있는 것이 맞는지 확인합니다. 재부팅 후 저장해 둔 시각을 복원해도 정확한 시각을 유지할 수 있는지는 여전히 불분명하므로 시계 문제는 별도로 다룹니다.
 
-[10. 장치 프로비저닝 후 호스트 네트워크 복원하기](../10-host-network-restore/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/10-host-network-restore)
+[10. 장치 프로비저닝 후 호스트 네트워크 복원하기](../10-host-network-restore/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/10-host-network-restore)
 
 설치에 성공한 뒤에도 작업용 컴퓨터를 확인해야 했습니다. 무선 인터페이스가 새 주소를 임대받는 것은 정상일 수 있었습니다. 임시 설정이 그대로 남는 경우는 달랐습니다. 실습에서는 정리를 마쳤다는 근거를 받아들이기 전에 복구 기록의 소유 주체를 확인합니다.
 
-[11. Xorg 초기화 충돌 디버깅하기](../11-xorg-screen-init/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init)
+[11. Xorg 초기화 충돌 디버깅하기](../11-xorg-screen-init/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/11-xorg-screen-init)
 
 두 빌드 모두 디스플레이를 초기화하면서 같은 속성에 접근하다가 멈췄습니다. 제가 중요하게 보는 회귀 테스트에서는 배열을 사용할 수 없는 항목 뒤에 유효한 속성이 하나 더 나옵니다. 단순히 루프를 일찍 빠져나오면 충돌은 피하더라도 뒤에 있는 속성을 아무런 경고 없이 건너뛸 수 있습니다.
 
-[12. SD 버스 폭에 따라 CRC 오류가 달라질 때](../12-sd-bus-width/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width)
+[12. SD 버스 폭에 따라 CRC 오류가 달라질 때](../12-sd-bus-width/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-linux-platform-engineering/tree/ac0f2fc1c3361d8c287df38307ff260fbfb1bf29/12-sd-bus-width)
 
 카드가 명령에 응답했지만 이후 데이터 읽기에 실패했습니다. 버스 폭을 줄이자 일단 작업을 계속할 수 있었습니다. 비교표의 빈칸도 중요합니다. 그 빈칸 때문에 클록의 영향과 실패 원인에 대해 제가 내릴 수 있는 결론이 제한되기 때문입니다.
 
@@ -99,6 +99,8 @@
 먼저 보드가 지원해야 한다고 생각하는 동작 하나를 구체적으로 짚겠습니다. 가령 새로 부팅한 뒤 애플리케이션이 카메라 프레임을 받을 수 있다고 해 보겠습니다. 어떤 이미지가 실행 중이었는지, 원하는 출력을 어떻게 식별했는지, 프레임을 쓰는 쪽에서 무엇을 받았는지 확인하고 싶습니다. 마지막 관찰이 센서가 요청에 응답했다는 것이라면 다음 시험을 어디서 시작해야 할지 알 수 있습니다.
 
 기존 시스템을 변경했다면 다음 실행에 관한 질문도 덧붙이겠습니다. 시스템이 우리가 파악하고 있는 상태로 돌아왔을까요? 커널을 임시로 부팅한 뒤에도, 프로비저닝 도구가 호스트 네트워크를 바꿨을 때도 같은 질문이 나왔습니다. 두 번째 경우에 상태를 확인해야 했던 대상은 보드 옆에 있던 작업용 컴퓨터였습니다.
+
+다음 빌드에 대해서도 비슷한 질문을 합니다. 이미지에 필요한 구성 요소가 들어 있을까요? 이 시리즈의 네 사례에서는 필요한 구성 요소를 이미 알고 있었거나 보드에서 동작하는 것까지 확인했는데도, 정작 이미지에는 그 구성 요소가 빠져 있었습니다. 로더, 커널 모듈, 튜닝 파일, 수정한 패키지가 저마다 다른 방식으로 빠졌습니다. 이제 저는 동작하는 보드와 올바른 이미지를 서로 다른 결과로 봅니다.
 
 예제는 가정이 잘 드러나도록 의도적으로 작게 만들었습니다. 프로그램은 이미지 다이제스트를 나타내는 두 표식을 비교할 수 있습니다. 누군가 올바른 파일을 대상으로 값을 구했는지는 알려 줄 수 없습니다. 읽기에 실패한 뒤 쓰기에 성공했다는 주장을 기각할 수는 있습니다. 보드의 어느 신호선을 계측기로 확인할지는 알려 줄 수 없습니다.
 
