@@ -1,0 +1,6 @@
+{
+  "driver": "builtin",
+  "build": ["assemble", "copy_package", "install_package", "seal"],
+  "files": ["radio_firmware"],
+  "boot": ["enumerate", "probe", "request", "mount"]
+}

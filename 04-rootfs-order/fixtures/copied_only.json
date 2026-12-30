@@ -1,0 +1,6 @@
+{
+  "driver": "module",
+  "build": ["build_module", "assemble", "copy_package", "seal"],
+  "files": ["radio_module"],
+  "boot": ["enumerate", "mount", "probe", "request"]
+}
