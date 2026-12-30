@@ -1,6 +1,6 @@
 # What Does a Vendor BSP Leave to the Board Engineer?
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [Overview ADR](ADR.md)
 
 ![From the sensor driver through the active route to frame layout](cover.png)
 

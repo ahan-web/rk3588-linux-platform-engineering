@@ -37,6 +37,8 @@ request [19, 21) outside accessible map
 
 ## Articles / 아티클
 
+[Overview ADR on BSP release acceptance](00-overview/ADR.md)
+
 | No. | Title / 제목 | English | 한국어 | Cover |
 | --- | --- | --- | --- | --- |
 | 00 | What Does a Vendor BSP Leave to the Board Engineer?<br>벤더가 BSP를 제공하면 보드 엔지니어는 어떤 일을 더 해야 할까요? | [English](00-overview/ARTICLE.md) | [한국어](00-overview/ARTICLE.ko.md) | [Cover](00-overview/cover.png) |

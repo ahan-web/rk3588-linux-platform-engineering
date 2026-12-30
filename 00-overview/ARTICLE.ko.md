@@ -1,6 +1,6 @@
 # 벤더가 BSP를 제공하면 보드 엔지니어는 어떤 일을 더 해야 할까요?
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [개요 ADR (영문)](ADR.md)
 
 ![센서 드라이버에서 활성 경로를 거쳐 프레임 배치까지](cover.png)
 
