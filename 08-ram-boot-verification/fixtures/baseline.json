@@ -1,0 +1,37 @@
+{
+  "before": {
+    "source": "installed",
+    "kernel": "plain",
+    "digests": {
+      "image": "peach",
+      "loader": "pear"
+    },
+    "running": [
+      "capture",
+      "display"
+    ],
+    "failed": [
+      "demo"
+    ]
+  },
+  "transfer": "complete",
+  "during": {
+    "source": "installed",
+    "kernel": "plain"
+  },
+  "after": {
+    "source": "installed",
+    "kernel": "plain",
+    "digests": {
+      "image": "peach",
+      "loader": "pear"
+    },
+    "running": [
+      "capture",
+      "display"
+    ],
+    "failed": [
+      "demo"
+    ]
+  }
+}
