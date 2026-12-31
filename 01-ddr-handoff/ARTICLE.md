@@ -93,3 +93,13 @@ The next time a memory layout or a supplied loader changes, I would start with t
 [Repeated removal test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/tests/test_check_map.py#L48)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/src/check_map.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/tests/test_map.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/src/check_map.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/README.md#c11-host-exercise)

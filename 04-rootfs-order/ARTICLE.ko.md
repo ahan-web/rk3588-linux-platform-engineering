@@ -97,3 +97,13 @@
 [무관한 모듈 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L62)
 
 [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/src/check_boot_order.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/tests/test_boot_order.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/src/check_boot_order.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/README.md#c11-host-exercise)

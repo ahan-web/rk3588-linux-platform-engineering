@@ -97,3 +97,13 @@ These days, when I see a device in an enumeration listing and a file in a comple
 [Unrelated module test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/tests/test_check_boot_order.py#L62)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/04-rootfs-order/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/src/check_boot_order.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/tests/test_boot_order.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/src/check_boot_order.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/04-rootfs-order/README.md#c11-host-exercise)

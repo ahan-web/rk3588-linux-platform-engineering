@@ -93,3 +93,13 @@ The most useful result for me was being able to give two different answers with 
 [Missing verdict test](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/tests/test_classify_rx.py#L49)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/src/classify_rx.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/tests/test_rx.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/src/classify_rx.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/README.md#c11-host-exercise)

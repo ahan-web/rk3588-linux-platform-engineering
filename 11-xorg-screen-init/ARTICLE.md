@@ -87,3 +87,13 @@ The comparison between builds is still useful to me. It identifies the operation
 [Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/11-xorg-screen-init/tests/test_check_properties.py)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/11-xorg-screen-init/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/11-xorg-screen-init/src/properties.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/11-xorg-screen-init/tests/test_properties.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/11-xorg-screen-init/src/check_properties.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/11-xorg-screen-init/README.md#c11-lab--walk-past-a-missing-array)

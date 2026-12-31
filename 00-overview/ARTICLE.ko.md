@@ -105,3 +105,11 @@
 예제는 가정이 잘 드러나도록 의도적으로 작게 만들었습니다. 프로그램은 이미지 다이제스트를 나타내는 두 표식을 비교할 수 있습니다. 누군가 올바른 파일을 대상으로 값을 구했는지는 알려 줄 수 없습니다. 읽기에 실패한 뒤 쓰기에 성공했다는 주장을 기각할 수는 있습니다. 보드의 어느 신호선을 계측기로 확인할지는 알려 줄 수 없습니다.
 
 제가 BSP 업무에서 가장 보여 주고 싶은 부분이 바로 여기입니다. 제공받은 구성 요소 덕분에 조사를 시작할 수 있습니다. 보드 엔지니어는 어떤 관찰로 해당 질문에 답할 수 있을지 정하고, 다음 빌드에서도 그 결과를 확인할 수 있게 하며, 아직 풀리지 않은 문제가 무엇인지 분명히 남겨야 합니다.
+
+## 소스 코드 및 테스트
+
+[C11 소스 및 테스트 색인](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/README.md#reading-order)
+
+[C11 일괄 검증 스크립트 (check-c.sh)](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/check-c.sh)
+
+[Python 실습 안내](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/README.md#run-any-lab)

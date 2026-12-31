@@ -89,3 +89,13 @@ An empty action list on the second run was a satisfying result because I could e
 [Regression tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/tests/test_check_install.py)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/09-offline-install-retry/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/09-offline-install-retry/src/retry.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/09-offline-install-retry/tests/test_retry.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/09-offline-install-retry/src/check_install.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/09-offline-install-retry/README.md#c11-lab--audit-two-installation-attempts)

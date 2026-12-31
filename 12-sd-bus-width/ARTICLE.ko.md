@@ -87,3 +87,13 @@ amber와 blue라는 가상의 카드로 별도 실습을 만들었습니다. 각
 [회귀 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/12-sd-bus-width/tests/test_check_sd_matrix.py)
 
 [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/12-sd-bus-width/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/12-sd-bus-width/src/matrix.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/12-sd-bus-width/tests/test_matrix.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/12-sd-bus-width/src/check_sd_matrix.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/12-sd-bus-width/README.md#c11-lab--audit-a-transfer-matrix)

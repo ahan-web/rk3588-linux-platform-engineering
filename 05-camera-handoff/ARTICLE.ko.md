@@ -79,3 +79,13 @@ Python 실습은 선언한 규칙과 메모리 배치를 확인합니다. 실제
 ## 예제 살펴보기
 
 [소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/05-camera-handoff/src/select_capture.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/05-camera-handoff/tests/test_capture.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/05-camera-handoff/ADR.md) | [가상 그래프](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/05-camera-handoff/fixtures/graph.json) | [프레임 전달 규약](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/05-camera-handoff/fixtures/frame.json)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/05-camera-handoff/src/select_capture.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/05-camera-handoff/tests/test_capture.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/05-camera-handoff/src/select_capture.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/05-camera-handoff/README.md#c11-host-exercise)

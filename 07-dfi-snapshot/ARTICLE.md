@@ -87,3 +87,13 @@ That leaves me with a result I can use. I can point to the intervals I observed,
 ## Explore the example
 
 [Source](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/src/check_samples.py) | [Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/tests/test_samples.py) | [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/07-dfi-snapshot/ADR.md) | [Synthetic trace](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/samples.csv) | [Conflicting reread](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/conflict.csv)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/src/intervals.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/tests/test_intervals.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/src/check_samples.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/README.md#c11-lab--count-each-snapshot-once)

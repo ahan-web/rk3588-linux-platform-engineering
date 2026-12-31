@@ -89,3 +89,13 @@ SDK에는 PCIe 드라이버와 컨트롤러가 PHY를 어떻게 참조하는지 
 [경로 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
 
 [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/414db83f5d240acc795853f9cd857447cc71a0a1/02-pcie-routing/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/src/check_route.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/tests/test_route.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/src/check_route.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/README.md#c11-host-exercise)

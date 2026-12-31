@@ -93,3 +93,13 @@
 [장치 판정이 없는 경우의 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/tests/test_classify_rx.py#L49)
 
 [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/03-rx-integrity/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/src/classify_rx.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/tests/test_rx.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/src/classify_rx.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/03-rx-integrity/README.md#c11-host-exercise)

@@ -89,3 +89,13 @@ The change I have made to my own review habit is small. Before repeating a faile
 [Routing tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/02-pcie-routing/tests/test_check_route.py#L12)
 
 [Decision record](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/414db83f5d240acc795853f9cd857447cc71a0a1/02-pcie-routing/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/src/check_route.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/tests/test_route.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/src/check_route.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/02-pcie-routing/README.md#c11-host-exercise)

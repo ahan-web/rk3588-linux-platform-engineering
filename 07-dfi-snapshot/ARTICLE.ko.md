@@ -87,3 +87,13 @@ RK3588에서 관심을 둔 부분은 카메라 작업과 객체 검출이 겹치
 ## 예제 살펴보기
 
 [소스 코드](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/src/check_samples.py) | [테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/tests/test_samples.py) | [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/07-dfi-snapshot/ADR.md) | [가상 추적 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/samples.csv) | [재조회 결과 불일치](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/1ea329a21c1e4b26d6856d35a25570c774fb24ee/07-dfi-snapshot/fixtures/conflict.csv)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/src/intervals.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/tests/test_intervals.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/src/check_samples.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/07-dfi-snapshot/README.md#c11-lab--count-each-snapshot-once)

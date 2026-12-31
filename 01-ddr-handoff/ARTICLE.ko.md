@@ -93,3 +93,13 @@ SDK에는 플래싱 도구와 초기 메모리 설정에 쓸 수 있는 여러 �
 [뱅크를 하나씩 제거하는 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/tests/test_check_map.py#L48)
 
 [설계 결정 기록](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/ac7177a135226059703eb874ae2872ab80e222b9/01-ddr-handoff/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/src/check_map.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/tests/test_map.c)
+
+[Python 참조 구현](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/src/check_map.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/01-ddr-handoff/README.md#c11-host-exercise)

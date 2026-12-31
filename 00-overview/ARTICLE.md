@@ -105,3 +105,11 @@ I ask something similar about the next build. Does the image contain the compone
 The examples are deliberately small enough to reveal their assumptions. A program can compare two labels that stand for image digests. It cannot tell me whether anyone measured the right files. A program can reject a claim of a successful write after a failed read. It cannot tell me which line on the board to inspect with an instrument.
 
 That is the part of BSP work I most want to make visible. The supplied components make an investigation possible. The board engineer has to decide which observation would settle a particular question, carry that observation into the next build and leave a clear record of what remains open.
+
+## Source Code & Tests
+
+[C11 Source and Test Index](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/README.md#reading-order)
+
+[C11 Verification Script (check-c.sh)](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/check-c.sh)
+
+[Python Lab Guide](https://github.com/ahan-web/rk3588-linux-platform-engineering/blob/18494ab330975d939ca77e4bb7d731997845816c/README.md#run-any-lab)
