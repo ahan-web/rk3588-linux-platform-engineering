@@ -2,6 +2,38 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+The C checker compares first occurrences on separate build and boot timelines, then checks the sealed inventory independently. A module needs the mount before probe. A built-in driver can probe earlier if its first firmware request waits for the mount.
+
+[Source](src/check_boot_order.c) · [Types](src/check_boot_order.h) · [Tests](tests/test_boot_order.c)
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. C uses typed records for the synthetic inputs. Python reads the fixture files directly.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-04-rootfs-order.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo and tests exit 0. The block checks that `--fault` exits 1.
+
+Expect the modular boot to pass. The fault reports `firmware requested before mount` despite the file being present. The tests cover all four Python fixtures, a late retry and a mount just before the request. This host model assumes one endpoint and no early firmware store. It never assembles or boots an image.
+
 ## Reading order
 
 Read the invented build steps in [complete.json](fixtures/complete.json) from left to right. Compare the sealed inventory with the recipe. A modular driver needs a built module by assembly time. The firmware package must be copied and installed before sealing.

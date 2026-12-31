@@ -2,6 +2,38 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 lab · Check execution and return separately
+
+[Source](src/boot.c) · [Types](src/boot.h) · [Tests](tests/test_boot.c)
+
+Compare the service masks in the two snapshots. A new running service is allowed. Losing an existing one fails recovery even when both digest labels match.
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. Python reads the fixture files directly. C uses equivalent records in memory and needs no interpreter.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-08-ram-boot-verification.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo confirms execution and return (exit 0). Removing display reports `execution confirmed` and `return: missing service display` (exit 1). The tests cover both verdicts and their reasons for all five Python fixtures. C uses four service bits and two borrowed digest labels. It performs no boot or hashing. The test binary exits 0 silently when all checks pass.
+
+---
+
 Existing U-Boot transfer and RAM boot facilities and the serial console supported a temporary instrumented kernel. The integration packaged the trial image and checked the installed state before and after. This new checker reads a fictional record and issues two verdicts.
 
 ## Reading order

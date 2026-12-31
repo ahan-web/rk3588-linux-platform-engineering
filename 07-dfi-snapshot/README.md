@@ -2,6 +2,38 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 lab · Count each snapshot once
+
+[Source](src/intervals.c) · [Types](src/intervals.h) · [Tests](tests/test_intervals.c)
+
+A reread must agree on every field. A transition or an observation with no valid ticks adds no coverage. Inspect the last row to see why its raw counts need no rescaling.
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. This lab requires exact-width 64-bit integers. Python reads the fixture files directly. C uses equivalent records in memory and needs no interpreter.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-07-dfi-snapshot.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo exits 0 with `A=12 B=6`, `coverage=15/50 (30.0%)` and `unknown=35`. Changing A on the reread gives `conflicting reread` and exit 1. The tests compare totals and rejection reasons for typed equivalents of all five Python CSV cases. C uses signed 64-bit input fields and checks unsigned 64-bit sums for overflow. The Python CLI uses exit 2 for invalid traces. Neither exercise measures bandwidth. The test binary exits 0 silently when all checks pass.
+
+---
+
 An existing DMC policy used DFI counters for memory frequency decisions. The integration copied per-channel readings at the existing collection point and exposed a read-only snapshot. This new host example checks accounting on a fictional two-channel trace.
 
 ## Reading order

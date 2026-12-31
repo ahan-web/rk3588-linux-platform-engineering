@@ -2,6 +2,36 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 lab · Audit two installation attempts
+
+[Source](src/retry.c) · [Types](src/retry.h) · [Tests](tests/test_retry.c)
+
+For each run, compare the action count per package with the missing set. Use the first result to decide what the retry should do. Then check both clock signals before accepting the explicit save.
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. Python reads the fixture files directly. C uses equivalent records in memory and needs no interpreter.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-09-offline-install-retry.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo reports `first=1, retry=0` and a synchronized save (exit 0). Applying sample-view again produces `retry: actions differ from missing packages` (exit 1). The tests cover counts, failure stages and reasons across all seven Python fixtures. C models three package names and reported clock flags. It cannot establish save order or install software. The test binary exits 0 silently when all checks pass.
+
 ## Reading order
 
 Start with the requested packages in `normal.json`. Compare each snapshot with the actions that led to the next one. The hold list covers packages whose update policy must stay intact. Check time readiness last. An overall pass requires two signs of synchronization, the system flag and a selected time server, as well as an explicit save. The model trusts that a reported save followed synchronization. The flags alone cannot prove the event order.

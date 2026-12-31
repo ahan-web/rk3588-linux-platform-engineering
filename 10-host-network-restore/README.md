@@ -2,6 +2,36 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 lab · Verify a cleanup journal
+
+[Source](src/recovery.c) · [Types](src/recovery.h) · [Tests](tests/test_recovery.c)
+
+Check ownership and one lock, restore and unlock sequence before inspecting the two adapters. The radio may renew its lease. A change to the cable still fails the check.
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. Python reads the fixture files directly. C uses equivalent records in memory and needs no interpreter.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-10-host-network-restore.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo reports `device=complete, host=restored, lease=new` (exit 0). Leaving a temporary setting gives `device=complete, host=failed: temporary setting remains` (exit 1). The tests cover device and host outcomes for all five Python fixtures. C uses ASCII lease labels and compares policy, lease and profile on the unrelated adapter. It takes no locks and changes no settings. The test binary exits 0 silently when all checks pass.
+
 ## Reading order
 
 Compare the radio and cable in `renewal.json`. Only the radio belongs to the provisioning job. The journal must match the job and target, and the owner must have stopped before recovery. The history models a single serialized cleanup. The lease labels stand for observed DHCP assignments.

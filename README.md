@@ -2,11 +2,23 @@
 
 A successful flash can still lead to a kernel panic. A PCIe link can come up while a large receive stalls. These twelve small exercises follow the evidence from early boot to a running Linux system for object detection.
 
-Each exercise turns a board integration question into a check you can run on a host. The Python programs and inputs were written for this lab. They use invented observations and read only the files supplied on the command line.
+Each lab asks the same question in two ways. Python reads synthetic JSON or CSV fixtures so you can edit an observation and rerun the check. C11 expresses the same decisions with typed records, explicit bounds and borrowed buffers. Both run on a host. The C examples model the fixture data in memory and leave file parsing to Python. Neither version runs the platform operations it describes.
+
+## Run all 12 labs in C11
+
+From the repository root, use a POSIX shell, `mktemp -d` and a C11 compiler available as `cc` with GCC-compatible flags. The labs use exact-width 32-bit and 64-bit integer types. No Python, SDK or board is required. If your host blocks execution in `/tmp`, set `TMPDIR` to an absolute path where you can build and run programs.
+
+```sh
+sh check-c.sh
+```
+
+[The script](check-c.sh) builds in a temporary directory and removes it on exit. Each lab must pass its normal run (0), reject an injected fault (1) and pass its C tests (0). Expect diagnostic messages during the fault runs and a final `All 12 C11 labs passed.` In labs 05–07, Python reports rejected fixture inputs with status 2 while the C demos use 1 for the corresponding faults.
+
+Start with the [memory map checker](01-ddr-handoff/src/check_map.c) and its [boundary tests](01-ddr-handoff/tests/test_map.c), or use the [source and test index](#reading-order). Each numbered lab includes its own build commands.
 
 ## Start with the memory map
 
-From the repository root, use Python 3.8 or later. Only the standard library is required. There is no compilation or installation step.
+For the file-based example, start at the repository root with Python 3.8 or later. Only the standard library is required. There is no compilation or installation step.
 
 ```sh
 cd 01-ddr-handoff
@@ -59,26 +71,26 @@ request [19, 21) outside accessible map
 
 Start with the linked folder README and its example inputs. Follow one decision through `src/`, then change your prediction for a failure case and check it against `tests/`. Finish with the architecture decision record in `ADR.md` for the alternatives and the cost of the choice.
 
-| Lab | Question to investigate |
-| --- | --- |
-| [01 / DDR handoff](01-ddr-handoff/) | Which loader described memory to the next boot, and do the requests fit? |
-| [02 / PCIe routing](02-pcie-routing/) | Which enabled controller reaches the physical lane and matches the reset group? |
-| [03 / Receive integrity](03-rx-integrity/) | What happens when the NIC and an independent checksum check disagree? |
-| [04 / Root filesystem order](04-rootfs-order/) | Was the driver present and its firmware readable at the first request? |
-| [05 / Camera handoff](05-camera-handoff/) | Can the application identify the right output after node numbers change? |
-| [06 / Release image comparison](06-image-diff/) | Which changes survive a comparison against an unchanged repack? |
-| [07 / DDR activity](07-dfi-snapshot/) | How much observation time remains after rereads and transitions? |
-| [08 / Temporary kernel](08-ram-boot-verification/) | Did the trial kernel run, and what came back after reboot? |
-| [09 / Offline installation](09-offline-install-retry/) | What should a retry skip when clock synchronization is still pending? |
-| [10 / Host network recovery](10-host-network-restore/) | Can device setup succeed while workstation cleanup fails? |
-| [11 / Xorg initialization](11-xorg-screen-init/) | Does a valid property after a missing array still reach the output? |
-| [12 / SD bus width](12-sd-bus-width/) | Does the test matrix distinguish failed transfers from conditions never run? |
+| Lab | Question to investigate | C11 | Tests |
+| --- | --- | --- | --- |
+| [01 / DDR handoff](01-ddr-handoff/) | Which loader described memory to the next boot, and do the requests fit? | [Source](01-ddr-handoff/src/check_map.c) | [Tests](01-ddr-handoff/tests/test_map.c) |
+| [02 / PCIe routing](02-pcie-routing/) | Which enabled controller reaches the physical lane and matches the reset group? | [Source](02-pcie-routing/src/check_route.c) | [Tests](02-pcie-routing/tests/test_route.c) |
+| [03 / Receive integrity](03-rx-integrity/) | What happens when the NIC and an independent checksum check disagree? | [Source](03-rx-integrity/src/classify_rx.c) | [Tests](03-rx-integrity/tests/test_rx.c) |
+| [04 / Root filesystem order](04-rootfs-order/) | Was the driver present and its firmware readable at the first request? | [Source](04-rootfs-order/src/check_boot_order.c) | [Tests](04-rootfs-order/tests/test_boot_order.c) |
+| [05 / Camera handoff](05-camera-handoff/) | Can the application identify the right output after node numbers change? | [Source](05-camera-handoff/src/select_capture.c) | [Tests](05-camera-handoff/tests/test_capture.c) |
+| [06 / Release image comparison](06-image-diff/) | Which changes survive a comparison against an unchanged repack? | [Source](06-image-diff/src/compare_release.c) | [Tests](06-image-diff/tests/test_release.c) |
+| [07 / DDR activity](07-dfi-snapshot/) | How much observation time remains after rereads and transitions? | [Source](07-dfi-snapshot/src/intervals.c) | [Tests](07-dfi-snapshot/tests/test_intervals.c) |
+| [08 / Temporary kernel](08-ram-boot-verification/) | Did the trial kernel run, and what came back after reboot? | [Source](08-ram-boot-verification/src/boot.c) | [Tests](08-ram-boot-verification/tests/test_boot.c) |
+| [09 / Offline installation](09-offline-install-retry/) | What should a retry skip when clock synchronization is still pending? | [Source](09-offline-install-retry/src/retry.c) | [Tests](09-offline-install-retry/tests/test_retry.c) |
+| [10 / Host network recovery](10-host-network-restore/) | Can device setup succeed while workstation cleanup fails? | [Source](10-host-network-restore/src/recovery.c) | [Tests](10-host-network-restore/tests/test_recovery.c) |
+| [11 / Xorg initialization](11-xorg-screen-init/) | Does a valid property after a missing array still reach the output? | [Source](11-xorg-screen-init/src/properties.c) | [Tests](11-xorg-screen-init/tests/test_properties.c) |
+| [12 / SD bus width](12-sd-bus-width/) | Does the test matrix distinguish failed transfers from conditions never run? | [Source](12-sd-bus-width/src/matrix.c) | [Tests](12-sd-bus-width/tests/test_matrix.c) |
 
 ## Run any lab
 
 Run the fixture commands in the selected folder's README individually. A zero exit means the supplied evidence meets that exercise's rule. A negative case should exit nonzero for the stated reason. In lab 12 a consistent record can include failed transfers.
 
-Use this command inside any numbered folder to run its tests.
+Use this command inside any lab folder (01–12) to run its Python tests.
 
 ```sh
 python3 -B -m unittest discover -s tests -v

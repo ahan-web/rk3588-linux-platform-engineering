@@ -2,6 +2,40 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+The C selector follows enabled links and filters main outputs by format before counting matches. It checks the overlay and the frame contract before returning a node. Each Y8 row has an independent sample count, so the checker can reject short rows and values outside 0–255, including padding.
+
+[Source](src/select_capture.c) · [Types](src/select_capture.h) · [Tests](tests/test_capture.c)
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. This lab requires exact-width 64-bit integers. C uses typed records for the synthetic inputs. Python reads the fixture files directly.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-05-camera-handoff.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo and tests exit 0. The block checks that `--fault` exits 1.
+
+Expect `main node=41 frame=7 release=after-last-read`. The fault disables the sensor link. The tests cover all six Python graphs with the same frame, including the move to node 53. C also rejects negative node numbers. Python assumes valid node labels. Rows are borrowed only during the call. A release label cannot prove that live readers have finished. C returns 1 on rejection where the Python CLI returns 2.
+
+---
+
 The SDK supplied the camera driver, input and image processing support, and tuning assets. Integration involved checking power settings against the device tree, tracing links and configuring the display path. This new host exercise turns those manual checks into a proposed selection rule.
 
 ## Reading order

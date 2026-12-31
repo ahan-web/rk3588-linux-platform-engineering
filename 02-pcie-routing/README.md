@@ -2,6 +2,38 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+Follow a lane through the PHY table and count enabled controllers before comparing resets. Matching digits alone can select the wrong path. The C checker reports shared lanes and reset errors independently.
+
+[Source](src/check_route.c) · [Types](src/check_route.h) · [Tests](tests/test_route.c)
+
+Run here with a POSIX shell, `mktemp -d` and a C11 compiler (`cc`) that accepts GCC-style flags. C uses typed records for the synthetic inputs. Python reads the fixture files directly.
+
+```sh
+(
+  set -e
+  case ${TMPDIR:-/tmp} in
+    /*) ;;
+    *) export TMPDIR="$PWD/$TMPDIR" ;;
+  esac
+  out=$(mktemp -d "${TMPDIR:-/tmp}/lab-02-pcie-routing.XXXXXX")
+  trap 'rm -f "$out/demo" "$out/tests" && rmdir "$out"' EXIT
+  trap 'exit 1' HUP INT TERM
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/demo"
+  "$out/demo"
+  status=0
+  "$out/demo" --fault || status=$?
+  test "$status" -eq 1
+  cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/tests"
+  "$out/tests"
+)
+```
+
+The demo and tests exit 0. The block checks that `--fault` exits 1.
+
+Expect wired via north to port-1 and radio via south to port-2. The fault swaps PHY references and reports both reset mismatches. The tests cover all three Python input pairs, plus missing and ambiguous paths. The tables assume unique PHY and port names and a fixed mux. This host check cannot establish a live link.
+
 ## Reading order
 
 Start with [wiring.csv](fixtures/wiring.csv). Pick the wired device and record lane-2 and reset group amber. Find lane-2 in the PHY table of [tree.json](fixtures/tree.json). That selects north. Find every enabled controller referring to north. Only port-1 qualifies. Check its reset group against amber, then repeat for the radio.
