@@ -2,6 +2,24 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## Did the trial run before the installed kernel came back?
+
+The [first attempt](ARTICLE.md#the-attempt-that-stopped-on-the-host) stopped before transfer. The installed kernel came back. On a [later attempt](ARTICLE.md#finding-the-running-image-in-the-middle), the serial record identified the RAM boot and the modified kernel. After reboot, the [return checks](ARTICLE.md#checking-the-return-in-its-own-right) covered the original kernel, boot image and loader hashes, and previously active services.
+
+Keep each attempt together. These **synthetic** records exercise the [decision](ADR.md) in [C11](tests/test_boot.c) and [Python](tests/test_boot.py).
+
+| Record | Transfer | Executed | Restored | Exit | Python test |
+| --- | --- | --- | --- | --- | --- |
+| [Interrupted](fixtures/interrupted.json) | Stopped | Unconfirmed | Yes | 1 | `test_aborted_transfer_can_still_return` |
+| [Baseline](fixtures/baseline.json) | Complete | Unconfirmed | Yes | 1 | `test_completion_alone_is_insufficient` |
+| [Missing display](fixtures/missing.json) | Complete | Yes | No | 1 | `test_service_and_digest_are_separate` |
+| [Changed loader](fixtures/changed.json) | Complete | Yes | No | 1 | `test_service_and_digest_are_separate` |
+| [Restored](fixtures/restored.json) | Complete | Yes | Yes | 0 | `test_return_with_known_failure` |
+
+`Restored` means the final observations meet the baseline checks. They cannot show that a trial ran or that any repair was necessary.
+
+**BOOT-1** uses transfer as one input to the execution verdict. It also requires RAM as the source and the instrumented kernel running. **BOOT-2** compares the final snapshot with the baseline independently. A missing service can fail that check even with matching digest labels. The [management smoke test](../labs/management-smoke/) applies the same distinction to a different question. Can a fresh read succeed after an earlier timeout?
+
 ## C11 lab · Check execution and return separately
 
 [Source](src/boot.c) · [Types](src/boot.h) · [Tests](tests/test_boot.c)

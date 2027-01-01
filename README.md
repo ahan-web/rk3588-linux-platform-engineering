@@ -2,7 +2,20 @@
 
 A successful flash can still lead to a kernel panic. A PCIe link can come up while a large receive stalls. These twelve small exercises follow the evidence from early boot to a running Linux system for object detection.
 
-Each lab asks the same question in two ways. Python reads synthetic JSON or CSV fixtures so you can edit an observation and rerun the check. C11 expresses the same decisions with typed records, explicit bounds and borrowed buffers. Both run on a host. The C examples model the fixture data in memory and leave file parsing to Python. Neither version runs the platform operations it describes.
+**Which memory came back?** On an earlier board, filtering upper banks let Linux boot with less memory. We checked the new loader's bank list before the filter ran. After sampled reads succeeded, removing the filter restored the expected reported capacity. On a later board, [changing the stored loader](01-ddr-handoff/ADR.md) fixed the handoff. [Read the investigation](01-ddr-handoff/ARTICLE.md).
+
+**Which kernel ran?** In a separate [RAM boot trial](08-ram-boot-verification/README.md), the installed kernel came back even when transfer stopped. The later attempt had serial evidence of the modified kernel running and a separate comparison after reboot.
+
+| Requirement | Design | Rejected input → Python test | Evidence for acceptance |
+| --- | --- | --- | --- |
+| DDR-1 · Advertise only accessible memory | [Check declared banks](01-ddr-handoff/src/check_map.c) | [Phantom bank](01-ddr-handoff/fixtures/phantom.json) → [`test_phantom_bank`](01-ddr-handoff/tests/test_check_map.py) | [C11 checks](01-ddr-handoff/tests/test_map.c) cover the declared range against the usable map. |
+| DDR-2 · Retain usable capacity | [Check the reverse direction](01-ddr-handoff/README.md) | [Every request fits but a bank is missing](01-ddr-handoff/fixtures/excluded.json) → [`test_loss_even_when_requests_fit`](01-ddr-handoff/tests/test_check_map.py) | [Both banks present](01-ddr-handoff/fixtures/handoff.json) after reservations. |
+| BOOT-1 · Confirm execution | [Require runtime evidence](08-ram-boot-verification/ADR.md) | [Transfer complete, baseline still running](08-ram-boot-verification/fixtures/baseline.json) → [`test_completion_alone_is_insufficient`](08-ram-boot-verification/tests/test_boot.py) | [C11 tests](08-ram-boot-verification/tests/test_boot.c) require transfer, RAM source and trial identity. |
+| BOOT-2 · Verify return independently | [Compare snapshots](08-ram-boot-verification/src/boot.c) | [Same digests, missing display](08-ram-boot-verification/fixtures/missing.json) → [`test_service_and_digest_are_separate`](08-ram-boot-verification/tests/test_boot.py) | [Installed source and kernel, matching digest labels, active services back, no new failures](08-ram-boot-verification/fixtures/restored.json). |
+
+Each numbered lab asks the same question in two ways. Python reads synthetic JSON or CSV fixtures so you can edit an observation and rerun the check. C11 expresses the same decisions with typed records, explicit bounds and borrowed buffers. Both run on a host. The C examples model the fixture data in memory and leave file parsing to Python. Neither version runs the platform operations it describes.
+
+[Host CI](.github/workflows/host.yml) runs the C11 checks, Python suites and a separate [management smoke test](labs/management-smoke/README.md). The latter uses a local mock in CI. Its optional QEMU experiment runs separately.
 
 ## Run all 12 labs in C11
 
@@ -104,6 +117,16 @@ for lab in [0-9][0-9]-*/; do
     (cd "$lab" && python3 -B -m unittest discover -s tests -v) || exit 1
 done
 ```
+
+## Run the offline management check
+
+From the root, run the [mock tests](labs/management-smoke/tests/test_probe.py) with Python 3.8 or later. They start their own HTTP listeners on loopback and need no guest, image or account.
+
+```sh
+sh labs/management-smoke/run.sh
+```
+
+[The workflow](.github/workflows/host.yml) logs compiler output and fault diagnostics in the C11 step. The Python and management steps list individual tests. On Ubuntu 24.04 x86-64 with GCC 13.3 and Python 3.12.3, a local run passed all 12 C11 labs, 86 Python tests for the numbered labs and 17 offline management tests. These are counts of executed cases. The [QEMU measurements](labs/management-smoke/README.md) come from a separate run.
 
 ## Where the analogy ends
 

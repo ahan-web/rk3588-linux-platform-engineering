@@ -2,6 +2,19 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## What counts as recovery?
+
+On the [earlier board](ARTICLE.md#the-patch-i-wanted-to-retire), filtering the upper banks got Linux to boot with less memory. That same filter could hide a good bank after a loader change. We checked the bank list **before** the filter ran and sampled the beginning, middle and end of the new bank. Removing the filter restored the expected reported capacity. On the [later board](ARTICLE.md#what-changed-in-the-image), the filter was already gone. The [loader selection](ADR.md) had to reach the stored image.
+
+Try the two directions of the map check with invented block numbers.
+
+| Requirement | Rejected input | [C11 test](tests/test_map.c) | [Python test](tests/test_check_map.py) |
+| --- | --- | --- | --- |
+| DDR-1 · Every advertised block must be accessible. | [A request](fixtures/phantom.json) for `[20, 22)` fits only the declared map. | `PHANTOM` and `OUTSIDE_ACCESSIBLE` | `test_phantom_bank` |
+| DDR-2 · The declared map must include every block in the reservation-adjusted usable map. | [The only request fits, yet eight blocks are missing.](fixtures/excluded.json) | `EXCLUDED` alone | `test_loss_even_when_requests_fit` |
+
+The [passing fixture](fixtures/handoff.json) includes both banks. The host test assumes the accessible map is correct. The three sampled regions on the earlier board leave sustained operation and temperature coverage open.
+
 ## C11 host exercise
 
 The writer and the next boot loader are separate labels. Only the boot maps enter the decision. The C checker advances to the furthest reachable end of each half-open interval, then checks both directions for lost or inaccessible capacity. It uses signed 64-bit block indices and rejects negative or empty spans.

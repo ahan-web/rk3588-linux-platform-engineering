@@ -1,0 +1,35 @@
+name: Host checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        id: checkout
+        with:
+          persist-credentials: false
+
+      - name: C11 demos, injected faults and tests
+        run: sh check-c.sh
+
+      - name: Python fixtures
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        shell: sh
+        run: |
+          result=0
+          for lab in [0-9][0-9]-*/; do
+              [ "$lab" = "00-overview/" ] && continue
+              echo "$lab"
+              (cd "$lab" && python3 -B -m unittest discover -s tests -v) || result=1
+          done
+          exit "$result"
+
+      - name: Offline management smoke test
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: sh labs/management-smoke/run.sh
